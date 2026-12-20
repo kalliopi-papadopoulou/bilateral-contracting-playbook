@@ -35,7 +35,6 @@ Rather than deferring rate architecture, yield protection, and operational guara
 
 * **Deployment:** Zero-dependency, single-file HTML5 / CSS3 / Vanilla JavaScript executive web application hosted via GitHub Pages (`index.html`).
 * **State Persistence:** Uses browser `localStorage` for offline-resilient meeting telemetry logs, CSV data export, and interactive readiness scoring—requiring no external database or third-party data transmission.
-* **Print Engine:** Dedicated `@media print` stylesheet formats customized bilateral term sheets into clean, executive-ready 1-page PDF handouts.
 
 ---
 
