@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contract-First Commercial Architecture (CFCA) — ILTM Cannes 2026 Executive Playbook</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Editorial Serif) & Inter (Executive UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B1320',
+            'obsidian-light': '#142034',
+            alabaster: '#FAF8F5',
+            hairline: '#E5DFD5',
+            champagne: '#B8924A',
+            'champagne-light': '#C8A45D',
+            'champagne-soft': '#F6F0E4',
+            emerald: {
+              exec: '#1B6B53',
+              soft: '#EAF4F0'
+            },
+            crimson: {
+              exec: '#9E2A2B',
+              soft: '#FBECEC'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Executive Custom Scrollbars & Smooth Transitions */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF8F5;
+      color: #1A202C;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Custom Range Slider Styling (Champagne Gold) */
+    input[type="range"].cfca-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: #E5DFD5;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].cfca-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #B8924A;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(11, 19, 32, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].cfca-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #C8A45D;
+    }
+    input[type="range"].cfca-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #B8924A;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(11, 19, 32, 0.25);
+      cursor: pointer;
+    }
+
+    /* Subtle Fade-In Animation for Module Switching */
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .module-panel {
+      display: none;
+      animation: fadeInSlide 0.28s ease-out forwards;
+    }
+    .module-panel.active {
+      display: block;
+    }
+
+    /* Custom Scrollbar for Sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: #0B1320;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #24344D;
+      border-radius: 999px;
+    }
+
+    /* Clean Print CSS for 1-Page Term Sheet Export (Module 05) */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #term-sheet-printable, #term-sheet-printable * {
+        visibility: visible !important;
+      }
+      #term-sheet-printable {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne-soft selection:text-obsidian">
+
+  <!-- Toast Notification Container (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-obsidian/70 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- =====================================================================
+         PERSISTENT LEFT EXECUTIVE NAVIGATION RAIL (Midnight Obsidian #0B1320)
+         ===================================================================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-obsidian text-white flex flex-col border-r border-white/10 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
+      <!-- Brand Header -->
+      <div class="px-6 py-6 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-champagne"></span>
+            <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-champagne-light">Transformation Studio</span>
+          </div>
+          <h1 class="font-editorial text-2xl font-semibold tracking-wide text-white mt-1 leading-tight">
+            CFCA <span class="text-champagne-light italic font-normal">Playbook</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 mt-0.5">ILTM Cannes 2026 Edition</p>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10" aria-label="Close navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Module Navigation Links (01 through 07) -->
+      <nav class="flex-1 overflow-y-auto sidebar-scroll py-4 px-3 space-y-1" aria-label="Executive Playbook Modules">
+        <button onclick="switchModule(1)" id="nav-btn-1" class="nav-item w-full text-left px-3.5 py-3 rounded-xl flex items-start gap-3 transition-all duration-200 group">
+          <span class="nav-num text-xs font-semibold tracking-wider mt-0.5 text-champagne-light">01</span>
+          <div>
+            <div class="text-sm font-medium leading-snug">Executive Brief &amp; Paradigm</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">RevPAR, Salience &amp; ABM</div>
+          </div>
+        </button>
+
+        <button onclick="switchModule(2)" id="nav-btn-2" class="nav-item w-full text-left px-3.5 py-3 rounded-xl flex items-start gap-3 transition-all duration-200 group">
+          <span class="nav-num text-xs font-semibold tracking-wider mt-0.5 text-champagne-light">02</span>
+          <div>
+            <div class="text-sm font-medium leading-snug">Market Intel &amp; OSINT</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Boolean X-Ray &amp; Geofencing</div>
+          </div>
+        </button>
+
+        <button onclick="switchModule(3)" id="nav-btn-3" class="nav-item w-full text-left px-3.5 py-3 rounded-xl flex items-start gap-3 transition-all duration-200 group">
+          <span class="nav-num text-xs font-semibold tracking-wider mt-0.5 text-champagne-light">03</span>
+          <div>
+            <div class="text-sm font-medium leading-snug">B2B Ecosystem Map</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">5 Clusters &amp; 11 Bridges</div>
+          </div>
+        </button>
+
+        <button onclick="switchModule(4)" id="nav-btn-4" class="nav-item w-full text-left px-3.5 py-3 rounded-xl flex items-start gap-3 transition-all duration-200 group">
+          <span class="nav-num text-xs font-semibold tracking-wider mt-0.5 text-champagne-light">04</span>
+          <div>
+            <div class="text-sm font-medium leading-snug">Client-Archetype Matrix</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">5 Vertical Contract Regimes</div>
+          </div>
+        </button>
+
+        <button onclick="switchModule(5)" id="nav-btn-5" class="nav-item w-full text-left px-3.5 py-3 rounded-xl flex items-start gap-3 transition-all duration-200 group">
+          <span class="nav-num text-xs font-semibold tracking-wider mt-0.5 text-champagne-light">05</span>
+          <div>
+            <div class="text-sm font-medium leading-snug">Term-Sheet Studio</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Models A, B, C &amp; D Builder</div>
+          </div>
+        </button>
+
+        <button onclick="switchModule(6)" id="nav-btn-6" class="nav-item w-full text-left px-3.5 py-3 rounded-xl flex items-start gap-3 transition-all duration-200 group">
+          <span class="nav-num text-xs font-semibold tracking-wider mt-0.5 text-champagne-light">06</span>
+          <div>
+            <div class="text-sm font-medium leading-snug">Outreach &amp; RX Diary</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Scripts, PSA &amp; Compliance</div>
+          </div>
+        </button>
+
+        <button onclick="switchModule(7)" id="nav-btn-7" class="nav-item w-full text-left px-3.5 py-3 rounded-xl flex items-start gap-3 transition-all duration-200 group">
+          <span class="nav-num text-xs font-semibold tracking-wider mt-0.5 text-champagne-light">07</span>
+          <div>
+            <div class="text-sm font-medium leading-snug">Live Execution War Room</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">5-5-5 Timer, Telemetry &amp; Sprint</div>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Sidebar Author & Readiness Summary -->
+      <div class="p-4 border-t border-white/10 bg-obsidian-light/60">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-slate-300 font-medium">CFCA Readiness</span>
+          <span id="sidebar-readiness-pct" class="text-champagne-light font-semibold">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="sidebar-readiness-bar" class="h-full bg-champagne transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-white/10">
+          <p class="text-[11px] font-medium text-white">Kalliopi Papadopoulou</p>
+          <p class="text-[10px] text-slate-400 leading-relaxed">Hospitality, Travel &amp; Tourism Expert | Systems Architect | BBA | BSc</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN EXECUTIVE WORKSPACE (Warm Alabaster #FAF8F5)
+         ===================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP EXECUTIVE STUDIO BAR -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-hairline px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3">
+            <!-- Mobile Menu Trigger -->
+            <button onclick="toggleMobileSidebar(true)" class="lg:hidden mt-0.5 sm:mt-0 p-2 rounded-lg border border-hairline text-obsidian hover:bg-alabaster shrink-0" aria-label="Open navigation">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">STRATEGIC TRANSFORMATION STUDIO | CASE TRANSFORMATION PLAYBOOK</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">
+                <span class="font-semibold text-obsidian">Kalliopi Papadopoulou</span> — Hospitality, Travel &amp; Tourism Expert | Systems Architect | Digital Transformation &amp; Innovation
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-alabaster border border-hairline text-obsidian">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+              ILTM Cannes 2026 &bull; 30 Nov – 3 Dec 2026 &bull; Palais des Festivals
+            </span>
+            <button onclick="switchModule(7)" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-obsidian text-white hover:bg-obsidian-light transition-colors" title="View CFCA Readiness Audit">
+              <span>Readiness:</span>
+              <span id="topbar-readiness-pct" class="text-champagne-light">0%</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="max-w-6xl mx-auto">
+
+          <!-- ===============================================================
+               MODULE 01 — EXECUTIVE BRIEF & PARADIGM SHIFT (Part I)
+               =============================================================== -->
+          <section id="module-1" class="module-panel active space-y-8">
+            <!-- Executive Thesis Hero -->
+            <div class="bg-obsidian text-white rounded-2xl p-6 sm:p-8 lg:p-10 relative overflow-hidden border border-white/10 shadow-sm">
+              <div class="absolute top-0 right-0 w-72 h-72 bg-champagne/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+              <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-champagne-light text-[11px] font-semibold tracking-widest uppercase mb-4">
+                  Part I &bull; Theoretical Foundations
+                </div>
+                <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-white">
+                  The Strategic Paradigm Shift: <span class="text-champagne-light italic">Contacts vs. Contracts</span>
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+                  Contract-First Commercial Architecture (CFCA) reverses the conventional luxury trade-show sequence. Instead of treating the legal agreement as a January administrative afterthought, CFCA places a pre-engineered, mutually protective bilateral commercial regime at the center of the initial 15-minute Palais dialogue.
+                </p>
+
+                <!-- Rolodex vs. ROI Paradox Comparison -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <div class="text-xs uppercase tracking-wider text-slate-400">Palais Volume</div>
+                    <div class="font-editorial text-3xl font-bold text-champagne-light mt-1">85,000+</div>
+                    <div class="text-xs text-slate-300 mt-1">Pre-scheduled 15-minute meetings across 4 days at Palais des Festivals.</div>
+                  </div>
+                  <div class="bg-crimson-exec/20 border border-crimson-exec/40 rounded-xl p-4">
+                    <div class="text-xs uppercase tracking-wider text-red-200">The Rolodex Paradox</div>
+                    <div class="font-editorial text-3xl font-bold text-red-300 mt-1">&lt; 18%</div>
+                    <div class="text-xs text-red-100/90 mt-1">Traditional introductions converting to active revenue contracts within 2 quarters.</div>
+                  </div>
+                  <div class="bg-emerald-exec/25 border border-emerald-exec/50 rounded-xl p-4">
+                    <div class="text-xs uppercase tracking-wider text-emerald-200">CFCA Mandate</div>
+                    <div class="font-editorial text-3xl font-bold text-emerald-300 mt-1">72 Hours</div>
+                    <div class="text-xs text-emerald-100/90 mt-1">Target digital countersignature sprint from Palais table annotation to live rate codes.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hybrid Commercial Operating System (3 Interactive Pillars) -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">1.1 Systems Architecture</span>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-obsidian mt-0.5">The Hybrid Commercial Operating System</h3>
+                </div>
+                <p class="text-xs text-slate-500">Select a pillar to inspect operational clauses</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="selectPillar('brand')" id="pillar-brand" class="pillar-card text-left bg-white rounded-xl p-5 border-2 border-champagne shadow-xs transition-all">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-champagne">Pillar 01</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-champagne"></span>
+                  </div>
+                  <h4 class="font-editorial text-xl font-semibold text-obsidian">Brand Marketing Alignment</h4>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">Synchronizes commercial terms with advisor client storytelling via co-op marketing funds, white-label digital assets, and editorial access.</p>
+                </button>
+
+                <button onclick="selectPillar('yield')" id="pillar-yield" class="pillar-card text-left bg-white rounded-xl p-5 border border-hairline hover:border-champagne/60 shadow-xs transition-all">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pillar 02</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-hairline"></span>
+                  </div>
+                  <h4 class="font-editorial text-xl font-semibold text-obsidian">Property Management &amp; Yield</h4>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">Protects ADR integrity and RevPAR during peak compression while honoring guaranteed inventory, connecting rooms, and soft-block release windows.</p>
+                </button>
+
+                <button onclick="selectPillar('pr')" id="pillar-pr" class="pillar-card text-left bg-white rounded-xl p-5 border border-hairline hover:border-champagne/60 shadow-xs transition-all">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pillar 03</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-hairline"></span>
+                  </div>
+                  <h4 class="font-editorial text-xl font-semibold text-obsidian">PR &amp; Stakeholder Amplification</h4>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">Generates shared reputational equity through joint FAM trips, private chef or curator access, and diplomatic or corporate introductions.</p>
+                </button>
+              </div>
+
+              <!-- Dynamic Pillar Detail Box -->
+              <div id="pillar-detail" class="mt-4 bg-white border border-hairline rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div id="pillar-detail-title" class="text-xs font-bold uppercase tracking-wider text-champagne">Codified Deliverable — Brand Marketing Alignment</div>
+                  <p id="pillar-detail-body" class="text-sm text-slate-700 mt-1 leading-relaxed">Eliminates generic brand PDF friction by embedding unbranded high-resolution photography kits, co-op newsletter funding thresholds, and direct editorial story angles directly into the bilateral addendum.</p>
+                </div>
+                <span class="shrink-0 px-3 py-1.5 rounded-lg bg-champagne-soft text-obsidian text-xs font-semibold">Silo-Free Architecture</span>
+              </div>
+            </div>
+
+            <!-- Interactive Net RevPAR Commercial Equilibrium Simulator -->
+            <div class="bg-white rounded-2xl border border-hairline p-6 sm:p-7 shadow-xs">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-hairline">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">2.1 Principal-Agent Contracting Theory</span>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-obsidian mt-0.5">Net RevPAR Commercial Equilibrium Simulator</h3>
+                </div>
+                <div class="bg-alabaster border border-hairline rounded-xl px-4 py-2.5 text-xs font-mono text-obsidian overflow-x-auto">
+                  &Delta;RevPAR<sub>net</sub> = (ADR<sub>protected</sub> &times; Occ<sub>incremental</sub>) &minus; (Comm<sub>base</sub> + Override<sub>tiered</sub> + Amenity<sub>marginal</sub>) &gt; 0
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                <!-- Sliders Column -->
+                <div class="lg:col-span-7 space-y-5">
+                  <div>
+                    <div class="flex justify-between text-xs font-medium mb-1.5">
+                      <span class="text-slate-700">Protected ADR (BAR Parity)</span>
+                      <span id="val-adr" class="font-bold text-obsidian">&euro;1,400</span>
+                    </div>
+                    <input type="range" id="sim-adr" min="500" max="5000" step="50" value="1400" oninput="updateRevParSim()" class="cfca-slider w-full" />
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>&euro;500</span><span>&euro;5,000</span></div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-medium mb-1.5">
+                      <span class="text-slate-700">Incremental Occupancy Lift</span>
+                      <span id="val-occ" class="font-bold text-obsidian">18%</span>
+                    </div>
+                    <input type="range" id="sim-occ" min="2" max="40" step="1" value="18" oninput="updateRevParSim()" class="cfca-slider w-full" />
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>2%</span><span>40%</span></div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <div class="flex justify-between text-xs font-medium mb-1.5">
+                        <span class="text-slate-700">Base Commission</span>
+                        <span id="val-comm" class="font-bold text-obsidian">12%</span>
+                      </div>
+                      <input type="range" id="sim-comm" min="10" max="15" step="0.5" value="12" oninput="updateRevParSim()" class="cfca-slider w-full" />
+                      <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>10%</span><span>15%</span></div>
+                    </div>
+
+                    <div>
+                      <div class="flex justify-between text-xs font-medium mb-1.5">
+                        <span class="text-slate-700">Tiered Production Override</span>
+                        <span id="val-override" class="font-bold text-obsidian">2%</span>
+                      </div>
+                      <input type="range" id="sim-override" min="0" max="5" step="0.5" value="2" oninput="updateRevParSim()" class="cfca-slider w-full" />
+                      <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>0%</span><span>5%</span></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-medium mb-1.5">
+                      <span class="text-slate-700">Marginal VIP Amenity Cost (per room-night)</span>
+                      <span id="val-amenity" class="font-bold text-obsidian">&euro;65</span>
+                    </div>
+                    <input type="range" id="sim-amenity" min="20" max="250" step="5" value="65" oninput="updateRevParSim()" class="cfca-slider w-full" />
+                    <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>&euro;20</span><span>&euro;250</span></div>
+                  </div>
+                </div>
+
+                <!-- Live Financial Readout Column -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-alabaster rounded-xl p-5 border border-hairline">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Equilibrium Verdict</span>
+                      <span id="sim-verdict-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-soft text-emerald-exec">Positive Yield</span>
+                    </div>
+
+                    <div class="text-xs text-slate-500">CFCA Net RevPAR Lift (&Delta;RevPAR<sub>net</sub>)</div>
+                    <div id="out-net-revpar" class="font-editorial text-4xl font-bold text-emerald-exec mt-0.5">+&euro;205.02</div>
+
+                    <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-hairline">
+                      <div>
+                        <div class="text-[11px] text-slate-500">Gross Yield Protected</div>
+                        <div id="out-gross-yield" class="text-sm font-bold text-obsidian mt-0.5">&euro;252.00</div>
+                      </div>
+                      <div>
+                        <div class="text-[11px] text-slate-500">Distribution Cost</div>
+                        <div id="out-dist-cost" class="text-sm font-bold text-crimson-exec mt-0.5">&euro;46.98</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Comparison vs Legacy Flat 20% Discounting -->
+                  <div class="mt-5 pt-4 border-t border-hairline">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">vs. Legacy Flat 20% Discounting</div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="text-slate-600">Legacy Flat 20% Net RevPAR</span>
+                      <span id="out-legacy-revpar" class="font-semibold text-slate-700">&euro;179.20</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold text-obsidian">CFCA Yield Advantage</span>
+                      <span id="out-cfca-advantage" class="font-bold text-emerald-exec">+&euro;25.82 / avail. room</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-Column Interactive Diagnostics: Stakeholder Salience & ABM Tiering -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <!-- 2.2 Stakeholder Salience Evaluator -->
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">2.2 Mitchell, Agle &amp; Wood (1997)</span>
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian mt-0.5">Stakeholder Salience Evaluator</h3>
+                  <p class="text-xs text-slate-600 mt-1">Toggle attributes to classify prospective ILTM buyers before assigning Palais booth slots.</p>
+
+                  <div class="space-y-3 mt-5">
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-hairline hover:border-champagne/60 cursor-pointer transition-colors">
+                      <input type="checkbox" id="sal-power" checked onchange="updateSalience()" class="mt-1 w-4 h-4 accent-champagne rounded" />
+                      <div>
+                        <div class="text-sm font-semibold text-obsidian">1. Power (Signing Authority)</div>
+                        <div class="text-xs text-slate-500">Direct statutory/corporate authority to execute a Master Agreement, approve buyouts, or commit co-op funds.</div>
+                      </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-hairline hover:border-champagne/60 cursor-pointer transition-colors">
+                      <input type="checkbox" id="sal-legitimacy" checked onchange="updateSalience()" class="mt-1 w-4 h-4 accent-champagne rounded" />
+                      <div>
+                        <div class="text-sm font-semibold text-obsidian">2. Legitimacy (Audited Production)</div>
+                        <div class="text-xs text-slate-500">Verifiable luxury production across target source markets, consortia accreditation, and UHNW retention.</div>
+                      </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-hairline hover:border-champagne/60 cursor-pointer transition-colors">
+                      <input type="checkbox" id="sal-urgency" checked onchange="updateSalience()" class="mt-1 w-4 h-4 accent-champagne rounded" />
+                      <div>
+                        <div class="text-sm font-semibold text-obsidian">3. Urgency (30–90 Day Window)</div>
+                        <div class="text-xs text-slate-500">Active 2027/2028 allocation deadlines, pending group RFPs, or immediate destination gaps.</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="salience-result" class="mt-5 p-4 rounded-xl bg-emerald-soft border border-emerald-exec/30">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-exec">Classification Result</div>
+                  <div id="salience-title" class="font-editorial text-xl font-bold text-obsidian mt-0.5">Definitive Stakeholder &rarr; Priority Palais Diary Slot</div>
+                  <p id="salience-desc" class="text-xs text-slate-700 mt-1">All three attributes confirmed. Assign immediately to Mutual Top-20 PSA ranking inside the Palais des Festivals.</p>
+                </div>
+              </div>
+
+              <!-- 2.4 ABM Diary Tiering Allocator -->
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">2.4 Account-Based Marketing</span>
+                      <h3 class="font-editorial text-2xl font-semibold text-obsidian mt-0.5">ABM Diary Tiering Allocator</h3>
+                    </div>
+                    <div class="inline-flex rounded-lg border border-hairline p-0.5 bg-alabaster self-start">
+                      <button onclick="setDiaryMode('single')" id="btn-diary-single" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian text-white transition-colors">Single (42–54)</button>
+                      <button onclick="setDiaryMode('dual')" id="btn-diary-dual" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-obsidian transition-colors">Dual (84–96)</button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-3 mt-5">
+                    <!-- Tier 1 -->
+                    <div class="p-3.5 rounded-xl bg-alabaster border border-hairline">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-champagne">Tier 1 &bull; 20% Share</span>
+                        <span id="abm-t1-slots" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-obsidian text-champagne-light">8–11 Slots</span>
+                      </div>
+                      <div class="text-sm font-semibold text-obsidian mt-1">Global Consortia VPs &amp; Host Agency Directors</div>
+                      <div class="text-xs text-slate-600 mt-0.5">Vehicle: <strong>Master Preferred Partner Agreement</strong> (Dynamic BAR + 10–15% + VIP amenities).</div>
+                    </div>
+
+                    <!-- Tier 2 -->
+                    <div class="p-3.5 rounded-xl bg-alabaster border border-hairline">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-champagne">Tier 2 &bull; 50% Share</span>
+                        <span id="abm-t2-slots" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-obsidian text-champagne-light">21–27 Slots</span>
+                      </div>
+                      <div class="text-sm font-semibold text-obsidian mt-1">Independent Luxury Travel Designers &amp; Boutiques</div>
+                      <div class="text-xs text-slate-600 mt-0.5">Vehicle: <strong>Direct Key-Account Addendum</strong> (Dynamic Net/Commissionable + soft-block priority).</div>
+                    </div>
+
+                    <!-- Tier 3 -->
+                    <div class="p-3.5 rounded-xl bg-alabaster border border-hairline">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-champagne">Tier 3 &bull; 30% Share</span>
+                        <span id="abm-t3-slots" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-obsidian text-champagne-light">13–16 Slots</span>
+                      </div>
+                      <div class="text-sm font-semibold text-obsidian mt-1">Corporate MICE / Incentive Houses &amp; Family Office Desks</div>
+                      <div class="text-xs text-slate-600 mt-0.5">Vehicle: <strong>MICE &amp; Buyout Master Regime</strong> (Sliding attrition, net group rates &amp; F&amp;B minimums).</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Academic Foundations Drawer -->
+            <div class="bg-white rounded-2xl border border-hairline overflow-hidden shadow-xs">
+              <button onclick="toggleAccordion('academic-drawer')" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-alabaster/60 transition-colors">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Cited Works &amp; Institutional Frameworks</span>
+                  <h3 class="font-editorial text-xl font-semibold text-obsidian">Academic Foundations of CFCA (5 Peer-Reviewed Pillars)</h3>
+                </div>
+                <svg id="academic-drawer-icon" class="w-5 h-5 text-champagne transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="academic-drawer" class="hidden px-6 pb-6 pt-2 border-t border-hairline bg-alabaster/40">
+                <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <li><strong>Burgess, B., &amp; Munn, D. (2014).</strong> <em>A Practitioner's Guide to Account-Based Marketing: Accelerating Growth in Strategic Accounts.</em> Kogan Page. (ABM Tiering discipline).</li>
+                  <li><strong>Burt, R. S. (1992).</strong> <em>Structural Holes: The Social Structure of Competition.</em> Harvard University Press. (Network brokerage across DMCs, private aviation, and family offices).</li>
+                  <li><strong>Granovetter, M. S. (1973).</strong> <em>The Strength of Weak Ties.</em> American Journal of Sociology, 78(6), 1360–1380. (Bridging saturated consortia clusters).</li>
+                  <li><strong>Jensen, M. C., &amp; Meckling, W. H. (1976).</strong> <em>Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure.</em> Journal of Financial Economics, 3(4), 305–360. (Incentive-compatible hotel-agency contracting).</li>
+                  <li><strong>Mitchell, R. K., Agle, B. R., &amp; Wood, D. J. (1997).</strong> <em>Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts.</em> Academy of Management Review, 22(4), 853–886. (Power, Legitimacy, Urgency classification).</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MODULE 02 — MARKET INTELLIGENCE & OSINT COMMAND (Part II)
+               =============================================================== -->
+          <section id="module-2" class="module-panel space-y-8">
+            <div class="border-b border-hairline pb-4">
+              <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Part II &bull; Pre-Show Intelligence &amp; Buyer Discovery</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Market Intelligence &amp; OSINT Command</h2>
+              <p class="text-sm text-slate-600 mt-1">Victory at ILTM Cannes is secured 8 weeks prior to arrival by combining RX portal intelligence with disciplined Open-Source Intelligence (OSINT).</p>
+            </div>
+
+            <!-- Two-Layer ILTM Information Architecture -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-alabaster text-xs font-semibold text-slate-700 border border-hairline mb-3">Layer 1 &bull; Public Discovery</div>
+                <h3 class="font-editorial text-2xl font-semibold text-obsidian">iltm.com/cannes Directory</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Displays exhibiting luxury hotels, national/regional DMOs, private yacht &amp; river cruise operators, medical longevity clinics, and inbound DMCs.</p>
+                <div class="mt-4 pt-3 border-t border-hairline text-xs text-obsidian font-medium">
+                  <strong>Strategic Use:</strong> Audit competitor positioning and map co-exhibiting DMCs holding active master contracts with target outbound agencies.
+                </div>
+              </div>
+
+              <div class="bg-obsidian text-white rounded-2xl border border-white/10 p-6 shadow-xs">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-champagne/20 text-xs font-semibold text-champagne-light mb-3">Layer 2 &bull; Authenticated Portal</div>
+                <h3 class="font-editorial text-2xl font-semibold text-white">RX Exhibitor &amp; Buyer Zone</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">Protects ~2,500 vetted buyers representing 110+ countries against unauthorized scraping. Strict RX Global admission thresholds:</p>
+                <ul class="mt-3 space-y-1.5 text-xs text-slate-200">
+                  <li>&bull; 12+ months of continuous luxury operation</li>
+                  <li>&bull; Outbound production across 2+ continents</li>
+                  <li>&bull; Senior procurement &amp; contracting authority</li>
+                  <li>&bull; 2 verifiable direct luxury bookings in preceding 6 months</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interactive LinkedIn Sales Navigator Boolean X-Ray Generator -->
+            <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">3.2 OSINT Query Engine</span>
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian">LinkedIn Sales Navigator Boolean X-Ray Generator</h3>
+                </div>
+                <button onclick="copyTextById('boolean-output', 'Boolean X-Ray query copied to clipboard')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-semibold hover:bg-obsidian-light transition-colors self-start">
+                  <svg class="w-4 h-4 text-champagne-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  Copy Query
+                </button>
+              </div>
+
+              <!-- Market Chips -->
+              <div class="mb-4">
+                <div class="text-xs font-semibold text-slate-600 mb-2">Append Target Source Markets (Optional):</div>
+                <div class="flex flex-wrap gap-2" id="market-chips">
+                  <button onclick="toggleChip(this, 'market', '(&quot;New York&quot; OR &quot;California&quot; OR &quot;Texas&quot; OR &quot;Florida&quot;)')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">North America (NY/CA/TX/FL)</button>
+                  <button onclick="toggleChip(this, 'market', '&quot;London&quot;')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">UK (London)</button>
+                  <button onclick="toggleChip(this, 'market', '(&quot;Zurich&quot; OR &quot;Geneva&quot; OR &quot;Munich&quot; OR &quot;Vienna&quot;)')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">DACH (ZRH/GVA/MUC/VIE)</button>
+                  <button onclick="toggleChip(this, 'market', '&quot;Paris&quot;')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">France (Paris)</button>
+                  <button onclick="toggleChip(this, 'market', '(&quot;Dubai&quot; OR &quot;Riyadh&quot; OR &quot;Doha&quot;)')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">GCC (DXB/RUH/DOH)</button>
+                  <button onclick="toggleChip(this, 'market', '&quot;São Paulo&quot;')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">Brazil (São Paulo)</button>
+                  <button onclick="toggleChip(this, 'market', '(&quot;Sydney&quot; OR &quot;Melbourne&quot;)')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">Australia (SYD/MEL)</button>
+                </div>
+              </div>
+
+              <!-- Seniority Chips -->
+              <div class="mb-4">
+                <div class="text-xs font-semibold text-slate-600 mb-2">Restrict Seniority Level (Optional):</div>
+                <div class="flex flex-wrap gap-2" id="seniority-chips">
+                  <button onclick="toggleChip(this, 'seniority', '&quot;Owner&quot;')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">Owner</button>
+                  <button onclick="toggleChip(this, 'seniority', '&quot;Partner&quot;')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">Partner</button>
+                  <button onclick="toggleChip(this, 'seniority', '&quot;VP&quot;')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">VP</button>
+                  <button onclick="toggleChip(this, 'seniority', '&quot;Director&quot;')" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-hairline bg-alabaster text-slate-700 hover:border-champagne transition-colors">Director</button>
+                </div>
+              </div>
+
+              <!-- Live Query Output -->
+              <div class="bg-obsidian rounded-xl p-4 font-mono text-xs text-champagne-light leading-relaxed break-words" id="boolean-output"></div>
+            </div>
+
+            <!-- Visual Triangulation & 3km Geofenced Croisette Micro-Campaign -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">3.3 T-14 Days Monitoring</span>
+                <h3 class="font-editorial text-2xl font-semibold text-obsidian mt-0.5">Visual Triangulation Protocol</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Monitor LinkedIn &amp; Instagram signals 14 days pre-show to identify agency principals seeking last-minute diary additions or informal Croisette breakfasts:</p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                  <span class="px-3 py-1 rounded-full bg-champagne-soft text-obsidian text-xs font-semibold">#ILTMCannes</span>
+                  <span class="px-3 py-1 rounded-full bg-champagne-soft text-obsidian text-xs font-semibold">#ILTM2026</span>
+                  <span class="px-3 py-1 rounded-full bg-champagne-soft text-obsidian text-xs font-semibold">#IconsMadeHere</span>
+                  <span class="px-3 py-1 rounded-full bg-alabaster border border-hairline text-slate-700 text-xs">Geo: Palais des Festivals</span>
+                  <span class="px-3 py-1 rounded-full bg-alabaster border border-hairline text-slate-700 text-xs">Geo: The Carlton Cannes</span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">29 Nov – 3 Dec 2026</span>
+                <h3 class="font-editorial text-2xl font-semibold text-obsidian mt-0.5">3km Geofenced Croisette Micro-Campaign</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">LinkedIn Thought Leader ads geofenced within a <strong>3km radius</strong> of Nice Côte d'Azur Airport (NCE) VIP/Private Aviation terminals &amp; Boulevard de la Croisette.</p>
+                <div class="mt-4 p-3.5 rounded-xl bg-alabaster border-l-4 border-champagne">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Executive Headline Copy</div>
+                  <p class="text-xs sm:text-sm font-semibold text-obsidian mt-1">"Pre-Engineered 2027 Contracting Regimes: Protected ADR, Instant VIP Upgrades &amp; 48-Hour Commission Settlement."</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filterable Ecosystem Principals & Institutional Anchor Targets -->
+            <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">3.4 Institutional Anchor Targets</span>
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian">Ecosystem Principals &amp; Consortia Leaders</h3>
+                </div>
+                <input type="text" id="principal-search" oninput="filterPrincipals()" placeholder="Filter by principal, organization, or focus..." class="px-3.5 py-2 rounded-xl border border-hairline text-xs w-full sm:w-72 focus:outline-none focus:border-champagne bg-alabaster" />
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-hairline text-[11px] uppercase tracking-wider text-slate-500">
+                      <th class="py-3 pr-4 font-semibold">Principal &amp; Title</th>
+                      <th class="py-3 px-4 font-semibold">Organization &amp; Scope</th>
+                      <th class="py-3 pl-4 font-semibold">Strategic Entry &amp; Contracting Relevance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="principals-tbody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MODULE 03 — B2B ECOSYSTEM & BRIDGING ARCHITECTURE (Part III)
+               =============================================================== -->
+          <section id="module-3" class="module-panel space-y-8">
+            <div class="border-b border-hairline pb-4">
+              <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Part III &bull; B2B Ecosystem Architecture</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-obsidian mt-1">B2B Interconnection &amp; Bridging Architecture</h2>
+              <p class="text-sm text-slate-600 mt-1">Click any of the five functional buyer clusters below to inspect its contract flow, rate regime, and channel-conflict firewall.</p>
+            </div>
+
+            <!-- Interactive B2B Contract Flow Map -->
+            <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+              <div class="flex flex-col items-center space-y-4">
+                <!-- Top Tier: Cluster A -->
+                <button onclick="selectCluster('A')" id="cluster-node-A" class="cluster-node w-full max-w-2xl p-4 rounded-xl border-2 border-champagne bg-champagne-soft/60 text-center transition-all cursor-pointer">
+                  <div class="text-[10px] font-bold uppercase tracking-widest text-champagne">Cluster A &bull; Global Luxury Consortia</div>
+                  <div class="font-editorial text-xl font-bold text-obsidian mt-0.5">Virtuoso &bull; Serandipians &bull; Signature &bull; Internova</div>
+                  <div class="text-xs text-slate-600 mt-1">Master Preferred Terms, Override Tiers &amp; Co-Op Visibility</div>
+                </button>
+
+                <!-- Flow Connector Down -->
+                <div class="flex items-center justify-center text-champagne text-xs font-semibold gap-2">
+                  <span>&#8595;</span>
+                  <span class="text-[10px] uppercase tracking-wider text-slate-400">Preferred Standards &amp; Central Billing</span>
+                  <span>&#8595;</span>
+                </div>
+
+                <!-- Middle Tier: Clusters B, C, D, E -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+                  <button onclick="selectCluster('B')" id="cluster-node-B" class="cluster-node p-4 rounded-xl border border-hairline bg-alabaster hover:border-champagne text-left transition-all cursor-pointer">
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-champagne">Cluster B</div>
+                    <div class="font-semibold text-sm text-obsidian mt-0.5">Host Agencies &amp; Travel Designers</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Direct UHNW advisory &amp; suite/villa FIT</div>
+                  </button>
+
+                  <button onclick="selectCluster('C')" id="cluster-node-C" class="cluster-node p-4 rounded-xl border border-hairline bg-alabaster hover:border-champagne text-left transition-all cursor-pointer relative">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-bold uppercase tracking-widest text-champagne">Cluster C</span>
+                      <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-obsidian text-champagne-light">&harr; Net Split (B)</span>
+                    </div>
+                    <div class="font-semibold text-sm text-obsidian mt-0.5">Inbound DMCs &amp; Ground Partners</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Multi-stop opaque packaging</div>
+                  </button>
+
+                  <button onclick="selectCluster('D')" id="cluster-node-D" class="cluster-node p-4 rounded-xl border border-hairline bg-alabaster hover:border-champagne text-left transition-all cursor-pointer">
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-champagne">Cluster D</div>
+                    <div class="font-semibold text-sm text-obsidian mt-0.5">Corporate MICE &amp; Incentive Houses</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Buyouts, retreats &amp; F&amp;B minimums</div>
+                  </button>
+
+                  <button onclick="selectCluster('E')" id="cluster-node-E" class="cluster-node p-4 rounded-xl border border-hairline bg-alabaster hover:border-champagne text-left transition-all cursor-pointer">
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-champagne">Cluster E</div>
+                    <div class="font-semibold text-sm text-obsidian mt-0.5">Family Offices &amp; Aviation/Yachting</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Short-lead privacy &amp; direct NDA</div>
+                  </button>
+                </div>
+
+                <!-- Flow Connector Down -->
+                <div class="text-champagne text-xs font-semibold">&#8595; &nbsp; Bilateral Commercial Regimes &nbsp; &#8595;</div>
+
+                <!-- Bottom Destination: Your Property -->
+                <div class="w-full max-w-3xl bg-obsidian text-white rounded-xl p-4 text-center border border-champagne/40">
+                  <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-light">Commercial Destination</div>
+                  <div class="font-editorial text-2xl font-semibold mt-0.5">YOUR LUXURY PROPERTY / HOSPITALITY PORTFOLIO</div>
+                </div>
+              </div>
+
+              <!-- Dynamic Cluster Detail Panel -->
+              <div id="cluster-detail-panel" class="mt-6 p-5 rounded-xl bg-alabaster border border-hairline grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-champagne">Selected Cluster</div>
+                  <div id="cd-title" class="font-editorial text-xl font-bold text-obsidian mt-0.5">Cluster A — Global Luxury Consortia</div>
+                  <p id="cd-drivers" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-champagne">Designated Contract Structure</div>
+                  <p id="cd-contract" class="text-xs font-medium text-obsidian mt-1.5 leading-relaxed"></p>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-crimson-exec">Channel Conflict Prevention</div>
+                  <p id="cd-firewall" class="text-xs text-slate-700 mt-1.5 leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Searchable 11 Public & Private Bridging Organizations Directory -->
+            <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">4.3 Structural Hole Brokers</span>
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian">11 Key Public &amp; Private Bridging Organizations</h3>
+                </div>
+                <input type="text" id="org-search" oninput="filterOrgs()" placeholder="Search organizations or roles..." class="px-3.5 py-2 rounded-xl border border-hairline text-xs w-full sm:w-72 focus:outline-none focus:border-champagne bg-alabaster" />
+              </div>
+
+              <div id="orgs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MODULE 04 — CLIENT-ARCHETYPE CONTRACTING MATRIX (Part IV)
+               =============================================================== -->
+          <section id="module-4" class="module-panel space-y-8">
+            <div class="border-b border-hairline pb-4">
+              <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Part IV &bull; Vertical Contract Design</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Client-Archetype Contracting Matrix</h2>
+              <p class="text-sm text-slate-600 mt-1">Never present an identical rate sheet to every buyer. Match your property's operational strengths to the exact behavioral drivers of each luxury segment.</p>
+            </div>
+
+            <!-- 5-Segment Selector Tabs -->
+            <div class="flex flex-wrap gap-2" id="archetype-tabs"></div>
+
+            <!-- Active Archetype Deep-Dive Card -->
+            <div id="archetype-detail-card" class="bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-xs"></div>
+
+            <!-- Quick Overview Grid of All 5 Archetypes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="archetype-mini-grid"></div>
+          </section>
+
+          <!-- ===============================================================
+               MODULE 05 — BILATERAL TERM-SHEET ENGINEERING STUDIO (Part V)
+               =============================================================== -->
+          <section id="module-5" class="module-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-4">
+              <div>
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Part V &bull; Ready-to-Deploy 1-Page Models</span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Bilateral Term-Sheet Engineering Studio</h2>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyTermSheetSummary()" class="px-4 py-2 rounded-xl border border-hairline bg-white text-obsidian text-xs font-semibold hover:border-champagne transition-colors">Copy Term Summary</button>
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-obsidian text-white text-xs font-semibold hover:bg-obsidian-light transition-colors flex items-center gap-2">
+                  <svg class="w-4 h-4 text-champagne-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                  Print / Export 1-Page PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Model Selector Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <button onclick="selectTermModel('A')" id="ts-tab-A" class="ts-tab text-left p-3.5 rounded-xl border-2 border-champagne bg-white transition-all">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-champagne">Model A &bull; Tier 2</div>
+                <div class="text-xs font-bold text-obsidian mt-0.5">Key-Account FIT &amp; Suite</div>
+              </button>
+              <button onclick="selectTermModel('B')" id="ts-tab-B" class="ts-tab text-left p-3.5 rounded-xl border border-hairline bg-white hover:border-champagne/60 transition-all">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Model B &bull; Cluster C</div>
+                <div class="text-xs font-bold text-obsidian mt-0.5">Confidential Net DMC</div>
+              </button>
+              <button onclick="selectTermModel('C')" id="ts-tab-C" class="ts-tab text-left p-3.5 rounded-xl border border-hairline bg-white hover:border-champagne/60 transition-all">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Model C &bull; Cluster D</div>
+                <div class="text-xs font-bold text-obsidian mt-0.5">Executive Buyout &amp; MICE</div>
+              </button>
+              <button onclick="selectTermModel('D')" id="ts-tab-D" class="ts-tab text-left p-3.5 rounded-xl border border-hairline bg-white hover:border-champagne/60 transition-all">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Model D &bull; Segment 5</div>
+                <div class="text-xs font-bold text-obsidian mt-0.5">Longevity &amp; Wellness</div>
+              </button>
+            </div>
+
+            <!-- Builder Grid: Customization Panel + Live 1-Page Printable Preview -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Executive Customization Controls -->
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-hairline p-5 space-y-4 shadow-xs">
+                <h3 class="font-editorial text-xl font-semibold text-obsidian border-b border-hairline pb-2">Executive Customization</h3>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Luxury Property / Portfolio Name</label>
+                  <input type="text" id="ts-property" value="Grand Hôtel Cap-Riviera &amp; Villas" oninput="renderTermSheet()" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-alabaster focus:outline-none focus:border-champagne" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Target Agency / Partner Entity</label>
+                  <input type="text" id="ts-agency" value="[Agency / Consortium Legal Entity]" oninput="renderTermSheet()" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-alabaster focus:outline-none focus:border-champagne" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Authorized Signatory Name</label>
+                    <input type="text" id="ts-signatory" value="[Signatory Full Name &amp; Title]" oninput="renderTermSheet()" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-alabaster focus:outline-none focus:border-champagne" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Signatory Email (DocuSign)</label>
+                    <input type="email" id="ts-email" value="contracting@partneragency.com" oninput="renderTermSheet()" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-alabaster focus:outline-none focus:border-champagne" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Target Effective Date</label>
+                  <input type="date" id="ts-date" value="2027-01-01" oninput="renderTermSheet()" class="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-alabaster focus:outline-none focus:border-champagne" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Live Palais Table Margin Annotations</label>
+                  <textarea id="ts-notes" rows="3" oninput="renderTermSheet()" placeholder="Record live buyer adjustments agreed during the 15-min appointment..." class="w-full px-3 py-2 rounded-lg border border-hairline text-xs bg-alabaster focus:outline-none focus:border-champagne"></textarea>
+                </div>
+              </div>
+
+              <!-- Live 1-Page Bilateral Term Sheet Preview -->
+              <div id="term-sheet-printable" class="lg:col-span-8 bg-white rounded-2xl border border-hairline p-6 sm:p-8 shadow-sm">
+                <!-- Dynamically populated by renderTermSheet() -->
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MODULE 06 — HIGH-STATUS OUTREACH & RX DIARY GOVERNANCE (Part VI)
+               =============================================================== -->
+          <section id="module-6" class="module-panel space-y-8">
+            <div class="border-b border-hairline pb-4">
+              <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Part VI &bull; Communication &amp; Portal Discipline</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-obsidian mt-1">High-Status Outreach &amp; RX Diary Governance</h2>
+              <p class="text-sm text-slate-600 mt-1">Leverage Asymmetric Curiosity and Closed-Loop Framing—withholding rate PDFs to convert executive curiosity into confirmed 15-minute Palais slots.</p>
+            </div>
+
+            <!-- Interactive LinkedIn Outreach Personalizer -->
+            <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs space-y-5">
+              <div>
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">7.1 Zero-Fluff Protocol</span>
+                <h3 class="font-editorial text-2xl font-semibold text-obsidian">LinkedIn Outreach Personalizer</h3>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-alabaster p-4 rounded-xl border border-hairline">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">[First Name]</label>
+                  <input type="text" id="out-fname" value="Elena" oninput="renderOutreachScripts()" class="w-full px-2.5 py-1.5 rounded-lg border border-hairline text-xs bg-white focus:outline-none focus:border-champagne" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">[Agency/Network]</label>
+                  <input type="text" id="out-agency" value="Virtuoso" oninput="renderOutreachScripts()" class="w-full px-2.5 py-1.5 rounded-lg border border-hairline text-xs bg-white focus:outline-none focus:border-champagne" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">[Region/Niche]</label>
+                  <input type="text" id="out-niche" value="Mediterranean UHNW" oninput="renderOutreachScripts()" class="w-full px-2.5 py-1.5 rounded-lg border border-hairline text-xs bg-white focus:outline-none focus:border-champagne" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">[Day]</label>
+                  <input type="text" id="out-day" value="Tuesday 1 Dec / Wednesday 2 Dec" oninput="renderOutreachScripts()" class="w-full px-2.5 py-1.5 rounded-lg border border-hairline text-xs bg-white focus:outline-none focus:border-champagne" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">[Time]</label>
+                  <input type="text" id="out-time" value="10:20 or 15:00" oninput="renderOutreachScripts()" class="w-full px-2.5 py-1.5 rounded-lg border border-hairline text-xs bg-white focus:outline-none focus:border-champagne" />
+                </div>
+              </div>
+
+              <div id="outreach-scripts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- RX Global Two-Stage Protocol & Exclusion List -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs space-y-4">
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">7.2 RX Global My Event Portal</span>
+                <h3 class="font-editorial text-2xl font-semibold text-obsidian">Two-Stage Appointment Protocol</h3>
+
+                <div class="p-4 rounded-xl bg-alabaster border border-hairline">
+                  <div class="text-xs font-bold text-obsidian">Stage 1 &bull; PSA Preference Ranking (T-8 Weeks)</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Buyers rank 80–100 exhibitors; exhibitors rank 42–54 (single) or 84–96 (dual). <strong>Mutual Top-20 Rule:</strong> Mutual top-tier selections are matched first before general pool allocation.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-champagne-soft/70 border border-champagne/40">
+                  <div class="text-xs font-bold text-obsidian">Weaponizing the Stage 1 Exclusion List</div>
+                  <p class="text-xs text-slate-700 mt-1 leading-relaxed">Never spend a scarce 15-min Palais slot on an already-contracted 2026/2027 partner. Place existing partners on your <strong>"Do Not Match"</strong> list and book informal 20-min coffees at <strong>The Carlton</strong> or <strong>Hôtel Barrière Le Majestic</strong>—reserving 100% of booth slots for net-new contracts.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-alabaster border border-hairline">
+                  <div class="text-xs font-bold text-obsidian">Stage 2 &bull; Live Diary Release (T-4 Weeks)</div>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">15-min slots (09:00–12:40 &amp; 14:00–17:40 with 5-min buffers). Always select tag: <span class="font-semibold text-obsidian">"New Commercial Contracting / 2027 Preferred Rates"</span>.</p>
+                </div>
+              </div>
+
+              <!-- 300-Char RX Request Modal Tester & Attendance Compliance Gauge -->
+              <div class="space-y-6">
+                <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-editorial text-xl font-semibold text-obsidian">RX 300-Character Request Modal Tester</h3>
+                    <span id="rx-char-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-soft text-emerald-exec">0 / 300</span>
+                  </div>
+                  <textarea id="rx-modal-input" rows="3" oninput="updateRxModalCount()" class="w-full p-3 rounded-xl border border-hairline text-xs bg-alabaster focus:outline-none focus:border-champagne">Tag: New Commercial Contracting / 2027 Preferred Rates. Bringing a pre-engineered 1-page bilateral addendum (BAR parity, 12-15% retroactive override, 48h commission payout, guaranteed connecting suites) tailored to your 2027 UHNW portfolio. Let's lock 15 mins.</textarea>
+                  <div class="flex justify-end mt-2">
+                    <button onclick="copyTextById('rx-modal-input', 'RX Modal pitch copied')" class="text-xs font-semibold text-champagne hover:underline">Copy Pitch &rarr;</button>
+                  </div>
+                </div>
+
+                <!-- Mandatory Attendance & Compliance Gauge -->
+                <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-champagne">1–3 Dec 2026 Mandatory Days</span>
+                      <h3 class="font-editorial text-xl font-semibold text-obsidian">RX Attendance &amp; Compliance Gauge</h3>
+                    </div>
+                    <span id="noshow-count-label" class="text-sm font-bold text-obsidian">0 No-Shows</span>
+                  </div>
+                  <input type="range" id="noshow-slider" min="0" max="12" value="0" oninput="updateComplianceGauge()" class="cfca-slider w-full mt-2" />
+                  <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>0 (Clean)</span><span>3 (Max Tolerated)</span><span>4 (Written Warning)</span><span>11+ (&euro;1,000 Penalty)</span></div>
+                  <div id="compliance-status" class="mt-3 p-3 rounded-xl bg-emerald-soft text-emerald-exec text-xs font-medium">
+                    Compliant Standing: 0–3 exhibitor-reported no-shows tolerated. Buyer badges are strictly non-transferable; suitcasing on the show floor is prohibited.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               MODULE 07 — LIVE EXECUTION WAR ROOM (Part VII)
+               =============================================================== -->
+          <section id="module-7" class="module-panel space-y-8">
+            <div class="border-b border-hairline pb-4">
+              <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Part VII &bull; Floor Execution &amp; 72-Hour Close</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Live Execution War Room</h2>
+              <p class="text-sm text-slate-600 mt-1">Execute the 5-5-5 Palais Appointment Cadence, log live telemetry, and drive the 72-Hour Digital Countersignature Sprint.</p>
+            </div>
+
+            <!-- 5-5-5 Palais Appointment Cadence Live Timer & Script Coach -->
+            <div class="bg-obsidian text-white rounded-2xl p-6 sm:p-8 border border-white/10 shadow-sm">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2">
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne-light">8.1 Live Floor Choreography</span>
+                  <h3 class="font-editorial text-3xl font-semibold">The 5-5-5 Palais Appointment Cadence</h3>
+                  <div class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="timerStartPause()" id="timer-toggle-btn" class="px-5 py-2 rounded-xl bg-champagne text-obsidian text-xs font-bold hover:bg-champagne-light transition-colors">Start 15:00 Slot</button>
+                    <button onclick="timerReset()" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition-colors">Reset</button>
+                    <button onclick="timerJump(1)" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs hover:bg-white/15">Phase 1 (00:00)</button>
+                    <button onclick="timerJump(2)" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs hover:bg-white/15">Phase 2 (05:00)</button>
+                    <button onclick="timerJump(3)" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs hover:bg-white/15">Phase 3 (10:00)</button>
+                  </div>
+                </div>
+
+                <!-- Digital Countdown Display -->
+                <div class="bg-white/5 border border-white/15 rounded-2xl px-6 py-4 text-center min-w-[200px]">
+                  <div id="timer-phase-badge" class="text-[10px] font-bold uppercase tracking-widest text-champagne-light">Phase 1 &bull; Diagnostic Discovery</div>
+                  <div id="timer-display" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight mt-1">15:00</div>
+                  <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-3">
+                    <div id="timer-progress" class="h-full bg-champagne transition-all duration-300" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 Phase Coach Cards -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div id="phase-card-1" class="p-4 rounded-xl border-2 border-champagne bg-white/10 transition-all">
+                  <div class="text-[11px] font-bold text-champagne-light uppercase">Min 00:00 – 05:00 &bull; Discovery</div>
+                  <ul class="text-xs text-slate-200 mt-2 space-y-1.5 leading-relaxed">
+                    <li>1. Which source markets &amp; room categories drive your 2027 demand?</li>
+                    <li>2. Where do current hotel contracts fail your advisors operationally?</li>
+                    <li>3. What booking lead times &amp; attrition terms do your clients require?</li>
+                  </ul>
+                </div>
+
+                <div id="phase-card-2" class="p-4 rounded-xl border border-white/10 bg-white/5 transition-all">
+                  <div class="text-[11px] font-bold text-slate-400 uppercase">Min 05:00 – 10:00 &bull; Regime Table</div>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    Present exact 1-page term sheet (Model A, B, C, or D). Walk through BAR parity protection, commission/override tiers, guaranteed VIP perks, and 48h payout—inviting live margin annotations.
+                  </p>
+                </div>
+
+                <div id="phase-card-3" class="p-4 rounded-xl border border-white/10 bg-white/5 transition-all">
+                  <div class="text-[11px] font-bold text-slate-400 uppercase">Min 10:00 – 15:00 &bull; Telemetry Lock</div>
+                  <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    Confirm exact legal entity name, signatory email, and target effective date. Log immediately in ILTM Portfolio App tagged <strong>"Contract Term Sheet Sent"</strong> before the 5-min transition bell.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Palais Meeting Telemetry Quick-Logger -->
+            <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">Live App Telemetry Mirror</span>
+                  <h3 class="font-editorial text-2xl font-semibold text-obsidian">Palais Meeting Telemetry Quick-Logger</h3>
+                </div>
+                <button onclick="exportTelemetryCSV()" class="px-4 py-2 rounded-xl border border-hairline bg-alabaster text-obsidian text-xs font-semibold hover:border-champagne transition-colors self-start">Export Logged CSV</button>
+              </div>
+
+              <form onsubmit="addTelemetryLog(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-alabaster p-4 rounded-xl border border-hairline mb-5">
+                <input type="text" id="log-agency" required placeholder="Agency Name" class="px-3 py-2 rounded-lg border border-hairline text-xs bg-white" />
+                <input type="text" id="log-buyer" required placeholder="Buyer Name" class="px-3 py-2 rounded-lg border border-hairline text-xs bg-white" />
+                <select id="log-tier" class="px-3 py-2 rounded-lg border border-hairline text-xs bg-white">
+                  <option value="Tier 1">Tier 1 (Consortia)</option>
+                  <option value="Tier 2" selected>Tier 2 (Boutique)</option>
+                  <option value="Tier 3">Tier 3 (MICE/FO)</option>
+                </select>
+                <select id="log-model" class="px-3 py-2 rounded-lg border border-hairline text-xs bg-white">
+                  <option value="Model A">Model A (FIT)</option>
+                  <option value="Model B">Model B (DMC)</option>
+                  <option value="Model C">Model C (Buyout)</option>
+                  <option value="Model D">Model D (Wellness)</option>
+                </select>
+                <input type="email" id="log-email" required placeholder="Signatory Email" class="px-3 py-2 rounded-lg border border-hairline text-xs bg-white" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-obsidian text-white text-xs font-semibold hover:bg-obsidian-light transition-colors">+ Log Slot</button>
+              </form>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-hairline text-[11px] uppercase tracking-wider text-slate-500">
+                      <th class="py-2.5 pr-3">Agency</th>
+                      <th class="py-2.5 px-3">Buyer</th>
+                      <th class="py-2.5 px-3">Tier</th>
+                      <th class="py-2.5 px-3">Model</th>
+                      <th class="py-2.5 px-3">Signatory Email</th>
+                      <th class="py-2.5 px-3">Status</th>
+                      <th class="py-2.5 pl-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="telemetry-tbody" class="divide-y divide-hairline"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 72-Hour Post-Cannes Countersignature Sprint & Readiness Checklist -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- 8.2 72-Hour Sprint -->
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+                <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">8.2 4–7 December 2026</span>
+                <h3 class="font-editorial text-2xl font-semibold text-obsidian mt-0.5">72-Hour Countersignature Sprint</h3>
+                <div class="space-y-3 mt-4" id="sprint-list"></div>
+              </div>
+
+              <!-- 8.3 Pre-Departure & On-Site Readiness Audit Checklist -->
+              <div class="bg-white rounded-2xl border border-hairline p-6 shadow-xs">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-champagne">8.3 Executive Governance</span>
+                    <h3 class="font-editorial text-2xl font-semibold text-obsidian mt-0.5">CFCA Readiness Audit Checklist</h3>
+                  </div>
+                  <span id="audit-score-badge" class="px-3 py-1 rounded-full bg-champagne-soft text-obsidian text-xs font-bold">0 / 6</span>
+                </div>
+                <div class="space-y-2.5 mt-4" id="audit-checklist"></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- CLEAN COPYRIGHT FOOTER ACROSS ALL VIEWS -->
+      <footer class="border-t border-hairline bg-white px-4 sm:px-6 lg:px-8 py-5 mt-auto">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+          <p class="text-center sm:text-left">
+            &copy; 2026 Kalliopi Papadopoulou. All Rights Reserved. Original Methodology: Contract-First Commercial Architecture (CFCA), 5-5-5 Palais Appointment Cadence, and Bilateral Term-Sheet Engineering Matrix.
+          </p>
+          <span class="shrink-0 font-semibold text-champagne">Strategic Transformation Studio</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       EXECUTIVE APPLICATION LOGIC (Self-Contained Vanilla JS)
+       ======================================================================= -->
+  <script>
+    /* -----------------------------------------------------------------------
+       SAFE LOCALSTORAGE HELPERS (Protected against iframe restrictions)
+       ----------------------------------------------------------------------- */
+    function safeGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Silently ignore storage quota/sandbox errors
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       TOAST NOTIFICATION & CLIPBOARD UTILITY (No alert/confirm)
+       ----------------------------------------------------------------------- */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-crimson-exec' : 'bg-obsidian';
+      toast.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg border border-champagne/40 text-xs font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-champagne-light"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyRawText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Unable to copy automatically', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyTextById(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      const text = el.value !== undefined ? el.value : el.innerText;
+      copyRawText(text, successMsg);
+    }
+
+    /* -----------------------------------------------------------------------
+       NAVIGATION & MOBILE DRAWER
+       ----------------------------------------------------------------------- */
+    let activeModule = 1;
+
+    function switchModule(num) {
+      activeModule = num;
+      document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`module-${num}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('bg-white/10', 'text-white', 'border-l-2', 'border-champagne');
+        btn.classList.add('text-slate-300', 'hover:bg-white/5');
+      });
+      const activeBtn = document.getElementById(`nav-btn-${num}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white/10', 'text-white', 'border-l-2', 'border-champagne');
+        activeBtn.classList.remove('text-slate-300', 'hover:bg-white/5');
+      }
+
+      toggleMobileSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      const icon = document.getElementById(`${id}-icon`);
+      el.classList.toggle('hidden');
+      if (icon) icon.classList.toggle('rotate-180');
+    }
+
+    /* -----------------------------------------------------------------------
+       MODULE 01: HYBRID PILLARS, REVPAR SIMULATOR, SALIENCE & ABM TIERING
+       ----------------------------------------------------------------------- */
+    const PILLAR_DATA = {
+      brand: {
+        title: 'Codified Deliverable — Brand Marketing Alignment',
+        body: 'Eliminates generic brand PDF friction by embedding unbranded high-resolution photography kits, co-op newsletter funding thresholds, and direct editorial story angles directly into the bilateral addendum.'
+      },
+      yield: {
+        title: 'Codified Deliverable — Property Management & Yield Realities',
+        body: 'Protects published BAR integrity during peak compression while contractually guaranteeing connecting-room allocations within 24 hours of deposit and structured soft-block release windows (T-21 / T-35).'
+      },
+      pr: {
+        title: 'Codified Deliverable — PR & Stakeholder Amplification',
+        body: 'Elevates both property and agency through shared reputational equity: joint hosted FAM inspections, private chef or museum curator access, and diplomatic or C-suite stakeholder introductions.'
+      }
+    };
+
+    function selectPillar(key) {
+      document.querySelectorAll('.pillar-card').forEach(c => {
+        c.classList.remove('border-2', 'border-champagne');
+        c.classList.add('border', 'border-hairline');
+      });
+      const active = document.getElementById(`pillar-${key}`);
+      active.classList.remove('border', 'border-hairline');
+      active.classList.add('border-2', 'border-champagne');
+
+      document.getElementById('pillar-detail-title').innerText = PILLAR_DATA[key].title;
+      document.getElementById('pillar-detail-body').innerText = PILLAR_DATA[key].body;
+    }
+
+    function updateRevParSim() {
+      const adr = parseFloat(document.getElementById('sim-adr').value);
+      const occPct = parseFloat(document.getElementById('sim-occ').value);
+      const commPct = parseFloat(document.getElementById('sim-comm').value);
+      const overridePct = parseFloat(document.getElementById('sim-override').value);
+      const amenity = parseFloat(document.getElementById('sim-amenity').value);
+
+      document.getElementById('val-adr').innerText = `€${adr.toLocaleString()}`;
+      document.getElementById('val-occ').innerText = `${occPct}%`;
+      document.getElementById('val-comm').innerText = `${commPct}%`;
+      document.getElementById('val-override').innerText = `${overridePct}%`;
+      document.getElementById('val-amenity').innerText = `€${amenity}`;
+
+      const occ = occPct / 100;
+      const grossYield = adr * occ;
+      const commCost = grossYield * (commPct / 100);
+      const overrideCost = grossYield * (overridePct / 100);
+      const amenityCost = amenity * occ;
+      const totalDistCost = commCost + overrideCost + amenityCost;
+      const netRevPar = grossYield - totalDistCost;
+
+      // Legacy Flat 20% Discounting (20% off ADR + 10% standard commission)
+      const legacyNetRevPar = (adr * 0.80) * occ * 0.90;
+      const advantage = netRevPar - legacyNetRevPar;
+
+      document.getElementById('out-gross-yield').innerText = `€${grossYield.toFixed(2)}`;
+      document.getElementById('out-dist-cost').innerText = `€${totalDistCost.toFixed(2)}`;
+      document.getElementById('out-legacy-revpar').innerText = `€${legacyNetRevPar.toFixed(2)}`;
+
+      const netEl = document.getElementById('out-net-revpar');
+      const badgeEl = document.getElementById('sim-verdict-badge');
+      const advEl = document.getElementById('out-cfca-advantage');
+
+      netEl.innerText = `${netRevPar >= 0 ? '+' : ''}€${netRevPar.toFixed(2)}`;
+      advEl.innerText = `${advantage >= 0 ? '+' : ''}€${advantage.toFixed(2)} / avail. room`;
+
+      if (netRevPar > 0 && advantage >= 0) {
+        netEl.className = 'font-editorial text-4xl font-bold text-emerald-exec mt-0.5';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-soft text-emerald-exec';
+        badgeEl.innerText = 'Positive Yield Equilibrium';
+        advEl.className = 'font-bold text-emerald-exec';
+      } else {
+        netEl.className = 'font-editorial text-4xl font-bold text-crimson-exec mt-0.5';
+        badgeEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-crimson-soft text-crimson-exec';
+        badgeEl.innerText = 'Margin Dilution Alert';
+        advEl.className = 'font-bold text-crimson-exec';
+      }
+    }
+
+    function updateSalience() {
+      const p = document.getElementById('sal-power').checked;
+      const l = document.getElementById('sal-legitimacy').checked;
+      const u = document.getElementById('sal-urgency').checked;
+      const count = (p ? 1 : 0) + (l ? 1 : 0) + (u ? 1 : 0);
+
+      const box = document.getElementById('salience-result');
+      const title = document.getElementById('salience-title');
+      const desc = document.getElementById('salience-desc');
+
+      if (count === 3) {
+        box.className = 'mt-5 p-4 rounded-xl bg-emerald-soft border border-emerald-exec/30';
+        title.innerText = 'Definitive Stakeholder → Priority Palais Diary Slot';
+        desc.innerText = 'All three attributes confirmed. Assign immediately to Mutual Top-20 PSA ranking inside the Palais des Festivals.';
+      } else if (count === 2) {
+        box.className = 'mt-5 p-4 rounded-xl bg-champagne-soft border border-champagne/40';
+        title.innerText = 'Expectant Stakeholder → Pre/Post-Show Digital Briefing';
+        desc.innerText = 'Missing one critical attribute. Route to a 15-minute pre-show Zoom or informal Croisette coffee so Definitive Stakeholders are never displaced.';
+      } else if (count === 1) {
+        box.className = 'mt-5 p-4 rounded-xl bg-alabaster border border-hairline';
+        title.innerText = 'Latent Stakeholder → Digital Nurture Only';
+        desc.innerText = 'Insufficient immediate contracting salience. Maintain in CRM nurture sequence; do not allocate scarce Palais booth capacity.';
+      } else {
+        box.className = 'mt-5 p-4 rounded-xl bg-crimson-soft border border-crimson-exec/30';
+        title.innerText = 'Non-Stakeholder → Exclude from Diary';
+        desc.innerText = 'Zero contracting salience detected. Exclude from ILTM Cannes appointment requests.';
+      }
+    }
+
+    function setDiaryMode(mode) {
+      const btnSingle = document.getElementById('btn-diary-single');
+      const btnDual = document.getElementById('btn-diary-dual');
+      if (mode === 'single') {
+        btnSingle.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian text-white transition-colors';
+        btnDual.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-obsidian transition-colors';
+        document.getElementById('abm-t1-slots').innerText = '8–11 Slots';
+        document.getElementById('abm-t2-slots').innerText = '21–27 Slots';
+        document.getElementById('abm-t3-slots').innerText = '13–16 Slots';
+      } else {
+        btnDual.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian text-white transition-colors';
+        btnSingle.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-obsidian transition-colors';
+        document.getElementById('abm-t1-slots').innerText = '17–19 Slots';
+        document.getElementById('abm-t2-slots').innerText = '42–48 Slots';
+        document.getElementById('abm-t3-slots').innerText = '25–29 Slots';
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       MODULE 02: BOOLEAN X-RAY GENERATOR & ECOSYSTEM PRINCIPALS
+       ----------------------------------------------------------------------- */
+    const BASE_BOOLEAN = '("ILTM Cannes" OR "ILTM 2026" OR "Serandipians" OR "Virtuoso" OR "Signature Travel") AND ("Head of Contracting" OR "Director of Supplier Relations" OR "Luxury Travel Designer" OR "Managing Partner" OR "Founder") NOT ("Hotel" OR "Resort" OR "General Manager" OR "Director of Sales")';
+    const selectedMarkets = new Set();
+    const selectedSeniority = new Set();
+
+    function toggleChip(btn, type, value) {
+      const set = type === 'market' ? selectedMarkets : selectedSeniority;
+      if (set.has(value)) {
+        set.delete(value);
+        btn.classList.remove('bg-obsidian', 'text-champagne-light', 'border-obsidian');
+        btn.classList.add('bg-alabaster', 'text-slate-700', 'border-hairline');
+      } else {
+        set.add(value);
+        btn.classList.remove('bg-alabaster', 'text-slate-700', 'border-hairline');
+        btn.classList.add('bg-obsidian', 'text-champagne-light', 'border-obsidian');
+      }
+      renderBooleanQuery();
+    }
+
+    function renderBooleanQuery() {
+      let q = BASE_BOOLEAN;
+      if (selectedMarkets.size > 0) {
+        q += ` AND (${Array.from(selectedMarkets).join(' OR ')})`;
+      }
+      if (selectedSeniority.size > 0) {
+        q += ` AND (${Array.from(selectedSeniority).join(' OR ')})`;
+      }
+      document.getElementById('boolean-output').innerText = q;
+    }
+
+    const PRINCIPALS = [
+      { name: 'Quentin Desurmont', title: 'Founder & CEO', org: 'Serandipians by Traveller Made', scope: 'Global Luxury Travel Designers Community', rel: 'Governs preferred hotel partner admission and bespoke designer standards across ultra-luxury FIT boutiques.' },
+      { name: 'Matthew Upchurch', title: 'Chairman & CEO', org: 'Virtuoso', scope: 'Global Luxury Travel Agency Network (~$35B+ annual volume)', rel: 'Anchors the world\'s largest luxury consortia ecosystem and preferred property amenities.' },
+      { name: 'Ignacio Maza', title: 'Executive Vice President', org: 'Signature Travel Network', scope: 'North American Agency Cooperative', rel: 'Leads hotel partner curation, member-owner training, and high-volume North American luxury leisure distribution.' },
+      { name: 'Jack Ezon', title: 'Founder & Managing Partner', org: 'Embark Beyond', scope: 'Ultra-Luxury Lifestyle & FIT Advisory', rel: 'Drives high-ADR suite, villa, and celebration buyout production across New York, Miami, and global hubs.' },
+      { name: 'Melissa Biggs Bradley', title: 'Founder & CEO', org: 'Indagare', scope: 'Editorial-Driven Luxury Travel Club', rel: 'Combines curated editorial authority with high-converting cultural, heritage, and small-group journeys.' },
+      { name: 'Jaclyn Sienna India', title: 'Founder & CEO', org: 'Sienna Charles', scope: 'UHNW & Executive Lifestyle Concierge', rel: 'Executes zero-price-sensitivity private aviation, wellness, and full-estate buyout mandates for C-suite principals.' },
+      { name: 'Pablo del Toro', title: 'Chief Executive Officer', org: 'NUBA', scope: 'Bespoke Luxury & Corporate Incentives', rel: 'Bridges ultra-luxury leisure FIT and high-budget corporate incentive programs across Spain, Mexico, and the USA.' }
+    ];
+
+    function filterPrincipals() {
+      const q = (document.getElementById('principal-search').value || '').toLowerCase();
+      const tbody = document.getElementById('principals-tbody');
+      const filtered = PRINCIPALS.filter(p =>
+        (p.name + p.org + p.scope + p.rel).toLowerCase().includes(q)
+      );
+      tbody.innerHTML = filtered.map(p => `
+        <tr class="hover:bg-alabaster/60 transition-colors">
+          <td class="py-3.5 pr-4 align-top">
+            <div class="font-semibold text-obsidian">${p.name}</div>
+            <div class="text-[11px] text-champagne font-medium">${p.title}</div>
+          </td>
+          <td class="py-3.5 px-4 align-top">
+            <div class="font-semibold text-obsidian">${p.org}</div>
+            <div class="text-[11px] text-slate-500">${p.scope}</div>
+          </td>
+          <td class="py-3.5 pl-4 align-top text-slate-600 leading-relaxed">${p.rel}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* -----------------------------------------------------------------------
+       MODULE 03: B2B ECOSYSTEM CLUSTERS & 11 BRIDGING ORGANIZATIONS
+       ----------------------------------------------------------------------- */
+    const CLUSTERS = {
+      A: {
+        title: 'Cluster A — Global Luxury Consortia',
+        drivers: 'Establishes annual preferred amenity standards (breakfast, $100 credit, upgrade, early/late check-out), central billing portals, and portfolio-wide marketing co-op.',
+        contract: 'Master Preferred Partner Agreement: Dynamic BAR + 10–15% commission + fixed non-dilutive VIP amenities + co-op directory visibility.',
+        firewall: 'Enforce strict BAR parity so consortia advisors never see lower public retail rates on B2C meta-search engines.'
+      },
+      B: {
+        title: 'Cluster B — Luxury Host Agencies & Travel Designers',
+        drivers: 'Owns the direct emotional relationship with UHNW households. Prioritizes instantaneous suite/villa confirmation, guaranteed connecting rooms, and personalized pre-arrival concierge.',
+        contract: 'Direct Key-Account Addendum (Model A): Dynamic BAR + 12% escalating retroactively to 15% (>€50k) + 48-hour commission payout.',
+        firewall: 'Coordinate transparently with Cluster C DMCs when a designer requests ground orchestration to prevent duplicate rate quotes.'
+      },
+      C: {
+        title: 'Cluster C — Inbound DMCs & Ground Orchestrators',
+        drivers: 'Constructs complex multi-destination itineraries combining transfers, private guides, yachts, and multiple hotel stays. Requires opaque bundled pricing.',
+        contract: 'Confidential Net DMC Wholesale Regime (Model B): Static net rates (18–22% below BAR) across Low/Shoulder/Peak + T-21/T-35 soft-block suites.',
+        firewall: 'Strict Anti-Leakage & Rate-Parity Firewall prohibiting standalone room-only unbundling or B2C display. Breach triggers immediate suspension.'
+      },
+      D: {
+        title: 'Cluster D — Corporate Incentive & Executive MICE Houses',
+        drivers: 'Contracts full-property buyouts, C-suite board retreats, and top-performer rewards. Primary drivers: sliding attrition, transparent F&B minimums, AV/security.',
+        contract: 'Executive Buyout & MICE Master Regime (Model C): 85%+ key exclusivity, sliding attrition (20% T-90, 10% T-60, 5% T-30), 1 comp per 15 paid.',
+        firewall: 'Ring-fence net group rates strictly inside corporate event contracts; prohibit resale to individual retail leisure travelers.'
+      },
+      E: {
+        title: 'Cluster E — Aviation, Yachting & Family Office Desks',
+        drivers: 'Operates on short lead times with uncompromising privacy requirements, discreet arrivals, and zero-friction billing for UHNW principals.',
+        contract: 'Direct NDA Desk & Bespoke Charter Regime: Bilateral NDA, priority penthouse/villa hold access, and direct wire-transfer billing protocols.',
+        firewall: 'Route all communications through a single executive VIP desk to guarantee total guest anonymity and zero data leakage.'
+      }
+    };
+
+    function selectCluster(id) {
+      document.querySelectorAll('.cluster-node').forEach(n => {
+        n.classList.remove('border-2', 'border-champagne', 'bg-champagne-soft/60');
+        n.classList.add('border', 'border-hairline', 'bg-alabaster');
+      });
+      const active = document.getElementById(`cluster-node-${id}`);
+      active.classList.remove('border', 'border-hairline', 'bg-alabaster');
+      active.classList.add('border-2', 'border-champagne', 'bg-champagne-soft/60');
+
+      const data = CLUSTERS[id];
+      document.getElementById('cd-title').innerText = data.title;
+      document.getElementById('cd-drivers').innerText = data.drivers;
+      document.getElementById('cd-contract').innerText = data.contract;
+      document.getElementById('cd-firewall').innerText = data.firewall;
+    }
+
+    const BRIDGING_ORGS = [
+      { name: 'RX Global ILTM Cannes', role: 'Event organiser, buyer vetting authority & PSA diary matchmaking engine', url: 'https://www.iltm.com/cannes/en-gb.html' },
+      { name: 'Atout France', role: 'French National Tourism Agency; hosts Pavillon France & VIP buyer receptions', url: 'https://www.atout-france.fr' },
+      { name: 'Palais des Festivals et des Congrès', role: 'Host venue & Cannes Convention Bureau coordinating city-wide hospitality', url: 'https://www.palaisdesfestivals.com' },
+      { name: 'Virtuoso', role: 'Premier global luxury travel agency consortium and advisor network', url: 'https://www.virtuoso.com' },
+      { name: 'Serandipians by Traveller Made', role: 'Invitation-only community of bespoke luxury travel designers & DMCs', url: 'https://www.serandipians.com' },
+      { name: 'Signature Travel Network', role: 'Member-owned luxury travel cooperative with dominant North American reach', url: 'https://www.signaturetravelnetwork.com' },
+      { name: 'Internova Travel Group', role: 'Parent group of ALTOUR, Protravel International, and Tzell Travel', url: 'https://www.internova.com' },
+      { name: 'Forbes Travel Guide', role: 'Global luxury hospitality rating authority & accredited advisor training hub', url: 'https://www.forbestravelguide.com' },
+      { name: 'The Leading Hotels of the World (LHW)', role: 'Independent luxury hotel consortium with dedicated global agency sales desks', url: 'https://www.lhw.com' },
+      { name: 'Small Luxury Hotels of the World (SLH)', role: 'Boutique luxury hotel network bridging independent properties and top agencies', url: 'https://www.slh.com' },
+      { name: 'bnetwork', role: 'Official ILTM accommodation, transfer, and hospitality logistics partner', url: 'https://www.bnetwork.com' }
+    ];
+
+    function filterOrgs() {
+      const q = (document.getElementById('org-search').value || '').toLowerCase();
+      const grid = document.getElementById('orgs-grid');
+      const filtered = BRIDGING_ORGS.filter(o => (o.name + o.role).toLowerCase().includes(q));
+      grid.innerHTML = filtered.map(o => `
+        <a href="${o.url}" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-xl border border-hairline bg-alabaster/50 hover:bg-white hover:border-champagne transition-all group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-semibold text-sm text-obsidian group-hover:text-champagne transition-colors">${o.name}</div>
+            <span class="text-xs text-slate-400 group-hover:text-champagne">&nearr;</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${o.role}</p>
+        </a>
+      `).join('');
+    }
+
+    /* -----------------------------------------------------------------------
+       MODULE 04: CLIENT-ARCHETYPE CONTRACTING MATRIX
+       ----------------------------------------------------------------------- */
+    const ARCHETYPES = [
+      {
+        id: 1,
+        short: 'Corporate MICE',
+        title: '1. Corporate Incentives & Executive MICE',
+        buyers: 'NUBA Corporate Solutions, ALTOUR Meetings & Incentives, Ovation Global DMC, BCD Meetings & Events (Luxury)',
+        drivers: 'Brand prestige, seamless private air/ground transfers, exclusive venue buyouts, gala production, and strict billing transparency.',
+        mechanism: 'Master Group / Buyout Regime: Net group rates, 30-day rolling attrition clauses, 1 complimentary staff room per 15 paid, and tiered AV/F&B credits.',
+        model: 'C'
+      },
+      {
+        id: 2,
+        short: 'Cultural & Heritage',
+        title: '2. Cultural, Art & Heritage Groups / FIT',
+        buyers: 'Abercrombie & Kent (A&K), Tauck, Indagare, Butterfield & Robinson',
+        drivers: 'After-hours museum access, scholar/historian guides, culinary immersion, and seamless multi-stop routing.',
+        mechanism: 'Net Series & Small-Group Allotment: Static net seasonal rates, 45-day soft-block release windows, and dedicated concierge pre-arrival curation.',
+        model: 'B'
+      },
+      {
+        id: 3,
+        short: 'Senior & Multigenerational',
+        title: '3. Senior & Multigenerational Ultra-Luxe',
+        buyers: 'Virtuoso Voyages, Protravel International, Brownell Travel, Tzell Travel Group',
+        drivers: 'Guaranteed connecting suites/villas, medical proximity, step-free accessibility, and pre/post-cruise extensions.',
+        mechanism: 'Preferred FIT & Villa Addendum: Dynamic BAR minus 12–15% commission, guaranteed connecting-room confirmation at booking, and tarmac VIP transfers.',
+        model: 'A'
+      },
+      {
+        id: 4,
+        short: 'Expedition & Yachting',
+        title: '4. Expedition, Yachting & Active Adventure',
+        buyers: 'Pelorus, Black Tomato, Scott Dunn, Cookson Adventures',
+        drivers: 'Hyper-bespoke privacy, private island/yacht tender integration, helipad access, and remote expedition logistics.',
+        mechanism: 'Bespoke Charter & Net Wholesale Agreement: Non-published net rates, strict NDA compliance clauses, weather-contingency rescheduling, and villa buyout priority.',
+        model: 'B'
+      },
+      {
+        id: 5,
+        short: 'Longevity & Wellness',
+        title: '5. Longevity, Spa & Holistic Wellness',
+        buyers: 'Healing Holidays, Wellbeing Escapes, Health and Fitness Travel, Sienna Charles Wellness',
+        drivers: 'Evidence-based diagnostics, medical-grade spa protocols, biohacking, acoustic privacy, and bespoke nutrition.',
+        mechanism: 'Wellness Package Commissionable Regime: 15% commission across both room AND pre-booked clinical/spa packages, plus pre-arrival practitioner tele-consultations.',
+        model: 'D'
+      }
+    ];
+
+    let activeArchetype = 1;
+
+    function renderArchetypes() {
+      const tabs = document.getElementById('archetype-tabs');
+      tabs.innerHTML = ARCHETYPES.map(a => `
+        <button onclick="selectArchetype(${a.id})" class="px-4 py-2 rounded-xl text-xs font-semibold transition-all ${a.id === activeArchetype ? 'bg-obsidian text-champagne-light shadow-xs' : 'bg-white border border-hairline text-slate-600 hover:border-champagne'}">
+          ${a.short}
+        </button>
+      `).join('');
+
+      const cur = ARCHETYPES.find(a => a.id === activeArchetype);
+      document.getElementById('archetype-detail-card').innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div class="space-y-4 flex-1">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-champagne">Segment Deep-Dive</span>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-obsidian mt-0.5">${cur.title}</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-alabaster border border-hairline">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Representative Buyer Ecosystems</div>
+                <p class="text-xs sm:text-sm font-medium text-obsidian mt-1 leading-relaxed">${cur.buyers}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-alabaster border border-hairline">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">End-Client Behavioral &amp; Operational Drivers</div>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${cur.drivers}</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-champagne-soft/60 border border-champagne/40">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-champagne">Optimal CFCA Contract Mechanism</div>
+              <p class="text-xs sm:text-sm font-semibold text-obsidian mt-1 leading-relaxed">${cur.mechanism}</p>
+            </div>
+          </div>
+          <div class="shrink-0 flex flex-col justify-between items-start lg:items-end gap-3">
+            <span class="px-3 py-1 rounded-full bg-obsidian text-champagne-light text-xs font-bold">Matched: Model ${cur.model}</span>
+            <button onclick="jumpToTermModel('${cur.model}')" class="px-5 py-3 rounded-xl bg-champagne text-obsidian text-xs font-bold hover:bg-champagne-light transition-colors shadow-xs">
+              Open Matching Term Sheet &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('archetype-mini-grid').innerHTML = ARCHETYPES.map(a => `
+        <div onclick="selectArchetype(${a.id})" class="cursor-pointer bg-white rounded-xl p-4 border ${a.id === activeArchetype ? 'border-champagne' : 'border-hairline hover:border-champagne/50'} transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-obsidian">${a.short}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-alabaster text-champagne">Model ${a.model}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5 line-clamp-2">${a.buyers}</p>
+        </div>
+      `).join('');
+    }
+
+    function selectArchetype(id) {
+      activeArchetype = id;
+      renderArchetypes();
+    }
+
+    function jumpToTermModel(modelKey) {
+      selectTermModel(modelKey);
+      switchModule(5);
+    }
+
+    /* -----------------------------------------------------------------------
+       MODULE 05: BILATERAL TERM-SHEET ENGINEERING STUDIO
+       ----------------------------------------------------------------------- */
+    const TERM_MODELS = {
+      A: {
+        code: 'MODEL A',
+        title: 'Key-Account Preferred FIT & Suite Addendum',
+        segment: 'Tier 2 Independent Luxury Travel Designers & Boutiques',
+        clauses: [
+          { heading: '1. Rate Architecture & Retroactive Override', text: 'Dynamic Best Available Rate (BAR) parity protection; 12% base commission on all room categories, escalating retroactively to 15% once annual materialized room revenue surpasses €50,000.' },
+          { heading: '2. Guaranteed Value-Added Amenities (Non-Dilutive)', text: 'Daily full à la carte breakfast for two guests; €100 equivalent property credit per stay (spa or dining); confirmed one-category upgrade at time of booking for stays of 3+ nights (subject to availability at booking, never left to front-desk chance).' },
+          { heading: '3. Operational Certainty & 48-Hour Settlement', text: 'Guaranteed connecting room numbers issued within 24 hours of deposit for multi-generational family bookings; 48-hour commission payout via automated Onyx/TACS or direct SEPA/SWIFT wire post-checkout.' }
+        ]
+      },
+      B: {
+        code: 'MODEL B',
+        title: 'Confidential Net DMC & Multi-Destination Wholesale Regime',
+        segment: 'Cluster C Inbound DMCs & Ground Orchestrators',
+        clauses: [
+          { heading: '1. Confidential Seasonal Net Rate Architecture', text: 'Confidential static net rates structured across three seasonal demand bands (Low, Shoulder, Peak), priced 18% to 22% below public BAR exclusively for packaging with ground transfers, private guiding, or multi-stop itineraries.' },
+          { heading: '2. Rate-Parity & Anti-Leakage Firewall', text: 'Strict contractual covenant prohibiting standalone room-only unbundling or public display on B2C meta-search engines. Breach triggers immediate suspension of net inventory access.' },
+          { heading: '3. Allocation & Soft-Block Release Protocol', text: 'Soft-block allotment of up to 4 suites per arrival date held until T-21 days (Shoulder) and T-35 days (Peak) without deposit penalty.' }
+        ]
+      },
+      C: {
+        code: 'MODEL C',
+        title: 'Executive Buyout & Corporate Incentive Master Regime',
+        segment: 'Cluster D Corporate MICE & Executive Incentive Houses',
+        clauses: [
+          { heading: '1. Buyout Threshold & Full-Property Exclusivity', text: 'Full-property exclusivity triggered upon contracting 85% or more of total key inventory for a minimum two-night stay, granting full private branding rights across lobby, signage, and dining venues.' },
+          { heading: '2. Sliding Attrition Protection', text: 'Penalty-free inventory reduction of up to 20% at T-90 days, 10% at T-60 days, and 5% at T-30 days, with unused attrition fees credited 50% toward a future corporate retreat within 12 months.' },
+          { heading: '3. Executive Concessions & Production Credits', text: 'One complimentary executive suite upgrade per 15 paid rooms; complimentary airport VIP group tarmac transfers for board principals; dedicated on-site security and AV liaison.' }
+        ]
+      },
+      D: {
+        code: 'MODEL D',
+        title: 'Longevity, Spa & Holistic Wellness Package Regime',
+        segment: 'Segment 5 Medical Longevity, Spa & Wellness Specialists',
+        clauses: [
+          { heading: '1. Total-Package Commissionability', text: 'Unlike legacy room-only contracts, this regime extends a flat 15% commission across the entire pre-booked multi-day clinical, diagnostic, thalassotherapy, or holistic wellness program.' },
+          { heading: '2. Pre-Arrival Clinical Onboarding (T-14)', text: 'Direct encrypted scheduling link connecting the travel advisor\'s client with the property\'s Spa Medical Director or Head of Wellness 14 days prior to arrival to customize nutrition and treatment protocols.' },
+          { heading: '3. Privacy & Recovery Guarantees', text: 'Dedicated private spa suite access, discreet villa entrance routing, and flexible date-modification privileges for medical travel contingencies.' }
+        ]
+      }
+    };
+
+    let activeTermModel = 'A';
+
+    function selectTermModel(key) {
+      activeTermModel = key;
+      document.querySelectorAll('.ts-tab').forEach(t => {
+        t.classList.remove('border-2', 'border-champagne');
+        t.classList.add('border', 'border-hairline');
+      });
+      const active = document.getElementById(`ts-tab-${key}`);
+      active.classList.remove('border', 'border-hairline');
+      active.classList.add('border-2', 'border-champagne');
+      renderTermSheet();
+    }
+
+    function renderTermSheet() {
+      const m = TERM_MODELS[activeTermModel];
+      const prop = document.getElementById('ts-property').value || '[Property Name]';
+      const agency = document.getElementById('ts-agency').value || '[Partner Entity]';
+      const sig = document.getElementById('ts-signatory').value || '[Signatory]';
+      const email = document.getElementById('ts-email').value || '[Email]';
+      const date = document.getElementById('ts-date').value || '2027-01-01';
+      const notes = document.getElementById('ts-notes').value.trim();
+
+      document.getElementById('term-sheet-printable').innerHTML = `
+        <div class="border-b-2 border-obsidian pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-champagne">CFCA Bilateral Commercial Term Sheet &bull; ${m.code}</div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-obsidian mt-1">${m.title}</h3>
+            <div class="text-xs text-slate-500 mt-0.5">Target Segment: ${m.segment}</div>
+          </div>
+          <div class="text-left sm:text-right text-[11px] text-slate-600">
+            <div class="font-bold text-obsidian">ILTM Cannes 2026</div>
+            <div>Effective: ${date}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-hairline text-xs">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Hospitality Principal</span>
+            <div class="font-semibold text-obsidian mt-0.5">${prop}</div>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Contracting Partner</span>
+            <div class="font-semibold text-obsidian mt-0.5">${agency}</div>
+            <div class="text-slate-500">${sig} &bull; ${email}</div>
+          </div>
+        </div>
+
+        <div class="space-y-4 py-5">
+          ${m.clauses.map(c => `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-obsidian">${c.heading}</h4>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${c.text}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        ${notes ? `
+          <div class="p-3.5 rounded-xl bg-champagne-soft/60 border border-champagne/40 mb-5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-champagne">Palais Table Margin Annotations</div>
+            <p class="text-xs text-obsidian mt-1 whitespace-pre-line">${notes}</p>
+          </div>
+        ` : ''}
+
+        <div class="grid grid-cols-2 gap-6 pt-6 mt-4 border-t border-hairline text-xs">
+          <div>
+            <div class="h-8 border-b border-slate-300"></div>
+            <div class="font-semibold text-obsidian mt-1.5">For ${prop}</div>
+            <div class="text-[10px] text-slate-400">Authorized Commercial Signatory &amp; Date</div>
+          </div>
+          <div>
+            <div class="h-8 border-b border-slate-300"></div>
+            <div class="font-semibold text-obsidian mt-1.5">For ${agency}</div>
+            <div class="text-[10px] text-slate-400">${sig} &bull; 72-Hour Digital Countersignature</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyTermSheetSummary() {
+      const m = TERM_MODELS[activeTermModel];
+      const prop = document.getElementById('ts-property').value;
+      const agency = document.getElementById('ts-agency').value;
+      const text = `CFCA ${m.code}: ${m.title}\nProperty: ${prop}\nPartner: ${agency}\n\n` +
+        m.clauses.map(c => `${c.heading}\n${c.text}`).join('\n\n');
+      copyRawText(text, 'Term Sheet summary copied to clipboard');
+    }
+
+    /* -----------------------------------------------------------------------
+       MODULE 06: OUTREACH PERSONALIZER, RX MODAL TESTER & COMPLIANCE GAUGE
+       ----------------------------------------------------------------------- */
+    function renderOutreachScripts() {
+      const fn = document.getElementById('out-fname').value || '[First Name]';
+      const ag = document.getElementById('out-agency').value || '[Agency/Network]';
+      const ni = document.getElementById('out-niche').value || '[Region/Niche]';
+      const dy = document.getElementById('out-day').value || '[Day]';
+      const tm = document.getElementById('out-time').value || '[Time]';
+
+      const scripts = [
+        {
+          id: 'v1',
+          label: 'Version 1: Connection Request — Consortia & Contracting VPs',
+          limit: 300,
+          text: `${fn} — Heading to ILTM Cannes with a pre-engineered 2027 commercial framework built specifically for ${ag} advisors: protected yield, zero-friction billing, and guaranteed VIP upgrades. Worth 15 minutes on the Croisette to align terms?`
+        },
+        {
+          id: 'v2',
+          label: 'Version 2: Connection Request — Independent Travel Designers',
+          limit: 300,
+          text: `${fn} — Your ${ni} client production stands out. I'll be at ILTM Cannes (30 Nov–3 Dec) finalizing direct key-account addenda for select advisors—bypassing standard consortia bottlenecks. Open to a brief coffee at The Carlton?`
+        },
+        {
+          id: 'v3',
+          label: 'Version 3: Connection Request — MICE & Family Office Leads',
+          limit: 300,
+          text: `${fn} — Preparing bespoke 2027 buyout and executive retreat regimes ahead of ILTM Cannes. Clean attrition logic, direct principal-to-principal contracting, and dedicated ground orchestration. Let's lock a 15-minute slot in Cannes.`
+        },
+        {
+          id: 'v4',
+          label: 'Version 4: Post-Accept InMail Slot-Locking Close',
+          limit: null,
+          text: `Thank you for connecting, ${fn}. Rather than trading PDFs here, I have reserved two 15-minute slots on ${dy} at ${tm} near the Palais to review a 1-page bilateral term sheet. Which works?`
+        }
+      ];
+
+      document.getElementById('outreach-scripts-grid').innerHTML = scripts.map(s => {
+        const chars = s.text.length;
+        const words = s.text.trim().split(/\s+/).length;
+        const overLimit = s.limit && chars > s.limit;
+        const badgeClass = overLimit ? 'bg-crimson-soft text-crimson-exec' : 'bg-emerald-soft text-emerald-exec';
+        const badgeText = s.limit ? `${chars} / ${s.limit} chars` : `${words} words`;
+
+        return `
+          <div class="p-4 rounded-xl border border-hairline bg-alabaster/60 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold text-obsidian">${s.label}</span>
+                <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed bg-white p-3 rounded-lg border border-hairline" id="script-${s.id}">${s.text}</p>
+            </div>
+            <div class="flex justify-end mt-2.5">
+              <button onclick="copyTextById('script-${s.id}', 'Script copied to clipboard')" class="text-xs font-semibold text-champagne hover:underline">Copy Script &rarr;</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateRxModalCount() {
+      const val = document.getElementById('rx-modal-input').value;
+      const len = val.length;
+      const badge = document.getElementById('rx-char-badge');
+      badge.innerText = `${len} / 300`;
+      if (len > 300) {
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-crimson-soft text-crimson-exec';
+      } else {
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-soft text-emerald-exec';
+      }
+    }
+
+    function updateComplianceGauge() {
+      const n = parseInt(document.getElementById('noshow-slider').value, 10);
+      document.getElementById('noshow-count-label').innerText = `${n} No-Show${n === 1 ? '' : 's'}`;
+      const box = document.getElementById('compliance-status');
+
+      if (n <= 3) {
+        box.className = 'mt-3 p-3 rounded-xl bg-emerald-soft text-emerald-exec text-xs font-medium';
+        box.innerText = 'Compliant Standing (0–3 tolerated): Buyer badges are strictly non-transferable; suitcasing on the show floor is prohibited.';
+      } else if (n <= 10) {
+        box.className = 'mt-3 p-3 rounded-xl bg-champagne-soft text-obsidian text-xs font-medium border border-champagne/40';
+        box.innerText = 'Formal Warning Threshold (4–10): A 4th exhibitor-reported no-show triggers a mandatory formal written explanation to RX Global.';
+      } else {
+        box.className = 'mt-3 p-3 rounded-xl bg-crimson-soft text-crimson-exec text-xs font-bold';
+        box.innerText = 'CRITICAL PENALTY (>10 No-Shows): Triggers €1,000 financial penalty and permanent exclusion from future RX Global events.';
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       MODULE 07: 5-5-5 LIVE TIMER, TELEMETRY LOGGER, 72H SPRINT & AUDIT
+       ----------------------------------------------------------------------- */
+    let timerSeconds = 900; // 15:00
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      document.getElementById('timer-display').innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const elapsed = 900 - timerSeconds;
+      const pct = Math.min(100, (elapsed / 900) * 100);
+      document.getElementById('timer-progress').style.width = `${pct}%`;
+
+      let phase = 1;
+      let label = 'Phase 1 • Diagnostic Discovery';
+      if (elapsed >= 600) {
+        phase = 3;
+        label = 'Phase 3 • Commitment & Telemetry Lock';
+      } else if (elapsed >= 300) {
+        phase = 2;
+        label = 'Phase 2 • Commercial Regime Presentation';
+      }
+      document.getElementById('timer-phase-badge').innerText = label;
+
+      [1, 2, 3].forEach(p => {
+        const card = document.getElementById(`phase-card-${p}`);
+        if (p === phase) {
+          card.className = 'p-4 rounded-xl border-2 border-champagne bg-white/10 transition-all';
+        } else {
+          card.className = 'p-4 rounded-xl border border-white/10 bg-white/5 opacity-75 transition-all';
+        }
+      });
+    }
+
+    function timerStartPause() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerText = 'Resume Slot';
+      } else {
+        btn.innerText = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.innerText = 'Completed';
+            showToast('15:00 Palais Slot Complete — Log ILTM Portfolio App telemetry!');
+          }
+        }, 1000);
+      }
+    }
+
+    function timerReset() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 900;
+      document.getElementById('timer-toggle-btn').innerText = 'Start 15:00 Slot';
+      updateTimerUI();
+    }
+
+    function timerJump(phase) {
+      if (phase === 1) timerSeconds = 900;
+      if (phase === 2) timerSeconds = 600;
+      if (phase === 3) timerSeconds = 300;
+      updateTimerUI();
+    }
+
+    // Telemetry Quick-Logger (localStorage)
+    let telemetryLogs = safeGet('cfca_telemetry_logs', [
+      { id: 1, agency: 'Embark Beyond', buyer: 'Senior Partner', tier: 'Tier 2', model: 'Model A', email: 'contracts@embarkbeyond.com', status: 'Contract Term Sheet Sent' }
+    ]);
+
+    function renderTelemetry() {
+      const tbody = document.getElementById('telemetry-tbody');
+      if (telemetryLogs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-4 text-center text-slate-400">No Palais meetings logged yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = telemetryLogs.map(row => `
+        <tr class="hover:bg-alabaster/60">
+          <td class="py-2.5 pr-3 font-semibold text-obsidian">${row.agency}</td>
+          <td class="py-2.5 px-3 text-slate-700">${row.buyer}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-alabaster border border-hairline font-medium">${row.tier}</span></td>
+          <td class="py-2.5 px-3 font-semibold text-champagne">${row.model}</td>
+          <td class="py-2.5 px-3 text-slate-600">${row.email}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-exec font-semibold text-[10px]">${row.status}</span></td>
+          <td class="py-2.5 pl-3 text-right">
+            <button onclick="deleteTelemetry(${row.id})" class="text-crimson-exec hover:underline text-[11px]">Remove</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addTelemetryLog(e) {
+      e.preventDefault();
+      const entry = {
+        id: Date.now(),
+        agency: document.getElementById('log-agency').value.trim(),
+        buyer: document.getElementById('log-buyer').value.trim(),
+        tier: document.getElementById('log-tier').value,
+        model: document.getElementById('log-model').value,
+        email: document.getElementById('log-email').value.trim(),
+        status: 'Contract Term Sheet Sent'
+      };
+      telemetryLogs.unshift(entry);
+      safeSet('cfca_telemetry_logs', telemetryLogs);
+      renderTelemetry();
+      e.target.reset();
+      showToast('Palais meeting telemetry logged');
+    }
+
+    function deleteTelemetry(id) {
+      telemetryLogs = telemetryLogs.filter(r => r.id !== id);
+      safeSet('cfca_telemetry_logs', telemetryLogs);
+      renderTelemetry();
+    }
+
+    function exportTelemetryCSV() {
+      const headers = ['Agency', 'Buyer', 'ABM Tier', 'Contract Model', 'Signatory Email', 'Status'];
+      const rows = telemetryLogs.map(r => [r.agency, r.buyer, r.tier, r.model, r.email, r.status].map(v => `"${v}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CFCA_ILTM_Cannes_2026_Telemetry.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Telemetry exported as CSV');
+    }
+
+    // 72-Hour Sprint & Readiness Audit Checklist (Synced to localStorage)
+    const SPRINT_ITEMS = [
+      { id: 's1', window: 'Hours 0–24 (4 Dec 2026)', desc: 'Dispatch customized DocuSign/Adobe Sign addendum (with Palais annotations) + VIP booking codes & GDS rate-loading instructions.' },
+      { id: 's2', window: 'Hours 24–48 (5 Dec 2026)', desc: 'Share white-label advisor marketing kit (high-res unbranded photography, fact sheets, direct VIP desk coordinates) for Q1 newsletters.' },
+      { id: 's3', window: 'Hours 48–72 (6–7 Dec 2026)', desc: 'Conduct 10-minute verification check confirming rate-code visibility in agency booking engine + schedule Q1 webinar or targeted FAM.' }
+    ];
+
+    const AUDIT_ITEMS = [
+      { id: 'a1', milestone: 'T-8 Weeks', title: 'ABM Tiering & RX Portal PSA Ranking', desc: 'Top-20 mutual buyer targets synchronized via LinkedIn; existing contracted partners placed on Portal Exclusion List.' },
+      { id: 'a2', milestone: 'T-4 Weeks', title: 'Live Diary Gap-Filling & Term-Sheet Printing', desc: '100% of 42–54 booth slots locked; four 1-page bilateral term sheets approved by Revenue Management & Legal Counsel.' },
+      { id: 'a3', milestone: 'T-14 Days', title: 'OSINT Visual Audit & Croisette Anchor Booking', desc: 'LinkedIn/Instagram hashtag monitoring active; informal coffee table reserved at The Carlton for overflow Tier-1 principals.' },
+      { id: 'a4', milestone: '30 Nov 2026', title: 'Global Forum & Official Welcome Reception', desc: '18:00 Palais Global Forum and 19:30 Carlton Welcome Party worked to convert warm LinkedIn connections pre-floor.' },
+      { id: 'a5', milestone: '1–3 Dec 2026', title: 'Palais 5-5-5 Execution & App Logging', desc: 'Every 15-minute slot executed on schedule; zero no-show disputes; 100% live tagging in ILTM Portfolio App.' },
+      { id: 'a6', milestone: '4–7 Dec 2026', title: '72-Hour Digital Contracting Sprint', desc: 'Countersigned commercial addenda delivered; GDS rate codes loaded; advisor VIP booking desks activated.' }
+    ];
+
+    let sprintState = safeGet('cfca_sprint_state', {});
+    let auditState = safeGet('cfca_audit_state', {});
+
+    function renderSprintAndAudit() {
+      document.getElementById('sprint-list').innerHTML = SPRINT_ITEMS.map(item => `
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border ${sprintState[item.id] ? 'bg-emerald-soft/60 border-emerald-exec/30' : 'bg-alabaster border-hairline'} cursor-pointer transition-colors">
+          <input type="checkbox" ${sprintState[item.id] ? 'checked' : ''} onchange="toggleSprint('${item.id}')" class="mt-1 w-4 h-4 accent-champagne rounded" />
+          <div>
+            <div class="text-xs font-bold text-obsidian">${item.window}</div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${item.desc}</p>
+          </div>
+        </label>
+      `).join('');
+
+      document.getElementById('audit-checklist').innerHTML = AUDIT_ITEMS.map(item => `
+        <label class="flex items-start gap-3 p-3 rounded-xl border ${auditState[item.id] ? 'bg-emerald-soft/60 border-emerald-exec/30' : 'bg-alabaster border-hairline'} cursor-pointer transition-colors">
+          <input type="checkbox" ${auditState[item.id] ? 'checked' : ''} onchange="toggleAudit('${item.id}')" class="mt-1 w-4 h-4 accent-champagne rounded" />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-obsidian text-champagne-light">${item.milestone}</span>
+              <span class="text-xs font-bold text-obsidian">${item.title}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+        </label>
+      `).join('');
+
+      updateReadinessScore();
+    }
+
+    function toggleSprint(id) {
+      sprintState[id] = !sprintState[id];
+      safeSet('cfca_sprint_state', sprintState);
+      renderSprintAndAudit();
+    }
+
+    function toggleAudit(id) {
+      auditState[id] = !auditState[id];
+      safeSet('cfca_audit_state', auditState);
+      renderSprintAndAudit();
+    }
+
+    function updateReadinessScore() {
+      const done = AUDIT_ITEMS.filter(i => auditState[i.id]).length;
+      const pct = Math.round((done / AUDIT_ITEMS.length) * 100);
+      document.getElementById('audit-score-badge').innerText = `${done} / ${AUDIT_ITEMS.length}`;
+      document.getElementById('topbar-readiness-pct').innerText = `${pct}%`;
+      document.getElementById('sidebar-readiness-pct').innerText = `${pct}%`;
+      document.getElementById('sidebar-readiness-bar').style.width = `${pct}%`;
+    }
+
+    /* -----------------------------------------------------------------------
+       INITIALIZATION ON WINDOW LOAD
+       ----------------------------------------------------------------------- */
+    window.onload = function () {
+      switchModule(1);
+      updateRevParSim();
+      updateSalience();
+      renderBooleanQuery();
+      filterPrincipals();
+      selectCluster('A');
+      filterOrgs();
+      renderArchetypes();
+      renderTermSheet();
+      renderOutreachScripts();
+      updateRxModalCount();
+      updateComplianceGauge();
+      updateTimerUI();
+      renderTelemetry();
+      renderSprintAndAudit();
+    };
+  </script>
+</body>
+</html>
