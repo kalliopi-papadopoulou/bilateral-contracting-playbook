@@ -43,6 +43,4 @@ Rather than deferring rate architecture, yield protection, and operational guara
 **KP — Kalliopi Papadopoulou**  
 *Hospitality, Travel and Tourism Expert | Business Manager | Digital Transformation and Sustainability | Business Analyst | Systems Architect | BBA | BSc*
 
-* **Strategic Transformation Studio:** [kalliopi-papadopoulou.github.io/kalliopi-papadopoulou-strategic-studio](https://kalliopi-papadopoulou.github.io/kalliopi-papadopoulou-strategic-studio/)
-
 © 2026 Kalliopi Papadopoulou. All Rights Reserved. 
